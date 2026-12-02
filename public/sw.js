@@ -1,4 +1,4 @@
-const CACHE = 'deju-shell-v2'
+const CACHE = 'deju-shell-v3'
 // The Vite dev server serves unhashed modules that must never come from cache.
 const DEV = ['localhost', '127.0.0.1'].includes(self.location.hostname)
 
@@ -23,6 +23,10 @@ self.addEventListener('fetch', (event) => {
   const { request } = event
   const url = new URL(request.url)
   if (DEV || request.method !== 'GET' || url.origin !== self.location.origin) return
+  // Prerendered public pages and crawler files are real documents, not the app
+  // shell: let the network handle them so they never overwrite the cached shell.
+  if (/^\/(es|ca|en)(\/|$)/.test(url.pathname) || /^\/(robots\.txt|sitemap\.xml)$/.test(url.pathname))
+    return
 
   // Every route is served the same SPA shell, so they share one cache entry.
   const key = request.mode === 'navigate' ? '/' : request
@@ -52,8 +56,8 @@ self.addEventListener('push', (event) => {
     self.registration.showNotification(data.title ?? 'Deju', {
       body: data.body,
       tag: data.tag,
-      icon: '/icon.svg',
-      badge: '/icon.svg',
+      icon: '/icon-192.png',
+      badge: '/icon-192.png',
       data: { url: data.url ?? '/' },
     }),
   )

@@ -21,7 +21,7 @@ import {
   readPendingStop,
   writePendingStop,
 } from '#/lib/pending-stop'
-import { type Translate, useI18n, usePrefs } from '#/lib/preferences'
+import { currentLocale, type Translate, useI18n, usePrefs } from '#/lib/preferences'
 import { dayKey, lastDays, recentDays } from '#/lib/stats'
 import { capitalize, dateFormat, formatDate, formatDuration } from '#/lib/time'
 import { cn } from '#/lib/utils'
@@ -29,7 +29,8 @@ import { ZONES, type Zone, zoneAt } from '#/lib/zones'
 
 export const Route = createFileRoute('/')({
   beforeLoad: () => {
-    if (!isLoggedIn()) throw redirect({ to: '/welcome' })
+    if (!isLoggedIn())
+      throw redirect({ to: '/$lang', params: { lang: currentLocale() }, replace: true })
     // First visit: ask for the fasting goal (0 = never chosen) and body tracking.
     const user = currentUser()
     if (!user?.targetHours || !user.bodyTracking) throw redirect({ to: '/onboarding' })

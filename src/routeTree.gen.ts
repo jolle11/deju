@@ -10,15 +10,31 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as LangRouteImport } from './routes/$lang'
 import { Route as HistoryRouteImport } from './routes/history'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as WelcomeRouteImport } from './routes/welcome'
+import { Route as LangIndexRouteImport } from './routes/$lang.index'
+import { Route as LangAboutRouteImport } from './routes/$lang.about'
+import { Route as LangCalculatorRouteImport } from './routes/$lang.calculator'
+import { Route as LangFaqRouteImport } from './routes/$lang.faq'
+import { Route as LangPrivacyRouteImport } from './routes/$lang.privacy'
+import { Route as LangStagesRouteImport } from './routes/$lang.stages'
+import { Route as LangPlansIndexRouteImport } from './routes/$lang.plans.index'
+import { Route as LangPlansPlanRouteImport } from './routes/$lang.plans.$plan'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LangRoute = LangRouteImport.update({
+  id: '/$lang',
+  path: '/$lang',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HistoryRoute = HistoryRouteImport.update({
@@ -36,9 +52,19 @@ const OnboardingRoute = OnboardingRouteImport.update({
   path: '/onboarding',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WelcomeRoute = WelcomeRouteImport.update({
@@ -46,54 +72,172 @@ const WelcomeRoute = WelcomeRouteImport.update({
   path: '/welcome',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LangIndexRoute = LangIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LangRoute,
+} as any)
+const LangAboutRoute = LangAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => LangRoute,
+} as any)
+const LangCalculatorRoute = LangCalculatorRouteImport.update({
+  id: '/calculator',
+  path: '/calculator',
+  getParentRoute: () => LangRoute,
+} as any)
+const LangFaqRoute = LangFaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => LangRoute,
+} as any)
+const LangPrivacyRoute = LangPrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => LangRoute,
+} as any)
+const LangStagesRoute = LangStagesRouteImport.update({
+  id: '/stages',
+  path: '/stages',
+  getParentRoute: () => LangRoute,
+} as any)
+const LangPlansIndexRoute = LangPlansIndexRouteImport.update({
+  id: '/plans/',
+  path: '/plans/',
+  getParentRoute: () => LangRoute,
+} as any)
+const LangPlansPlanRoute = LangPlansPlanRouteImport.update({
+  id: '/plans/$plan',
+  path: '/plans/$plan',
+  getParentRoute: () => LangRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$lang': typeof LangRouteWithChildren
   '/history': typeof HistoryRoute
   '/login': typeof LoginRoute
   '/onboarding': typeof OnboardingRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/settings': typeof SettingsRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/welcome': typeof WelcomeRoute
+  '/$lang/about': typeof LangAboutRoute
+  '/$lang/calculator': typeof LangCalculatorRoute
+  '/$lang/faq': typeof LangFaqRoute
+  '/$lang/privacy': typeof LangPrivacyRoute
+  '/$lang/stages': typeof LangStagesRoute
+  '/$lang/': typeof LangIndexRoute
+  '/$lang/plans/$plan': typeof LangPlansPlanRoute
+  '/$lang/plans/': typeof LangPlansIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/history': typeof HistoryRoute
   '/login': typeof LoginRoute
   '/onboarding': typeof OnboardingRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/settings': typeof SettingsRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/welcome': typeof WelcomeRoute
+  '/$lang/about': typeof LangAboutRoute
+  '/$lang/calculator': typeof LangCalculatorRoute
+  '/$lang/faq': typeof LangFaqRoute
+  '/$lang/privacy': typeof LangPrivacyRoute
+  '/$lang/stages': typeof LangStagesRoute
+  '/$lang': typeof LangIndexRoute
+  '/$lang/plans/$plan': typeof LangPlansPlanRoute
+  '/$lang/plans': typeof LangPlansIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$lang': typeof LangRouteWithChildren
   '/history': typeof HistoryRoute
   '/login': typeof LoginRoute
   '/onboarding': typeof OnboardingRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/settings': typeof SettingsRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/welcome': typeof WelcomeRoute
+  '/$lang/about': typeof LangAboutRoute
+  '/$lang/calculator': typeof LangCalculatorRoute
+  '/$lang/faq': typeof LangFaqRoute
+  '/$lang/privacy': typeof LangPrivacyRoute
+  '/$lang/stages': typeof LangStagesRoute
+  '/$lang/': typeof LangIndexRoute
+  '/$lang/plans/$plan': typeof LangPlansPlanRoute
+  '/$lang/plans/': typeof LangPlansIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/history' | '/login' | '/onboarding' | '/settings' | '/welcome'
+    | '/'
+    | '/$lang'
+    | '/history'
+    | '/login'
+    | '/onboarding'
+    | '/robots.txt'
+    | '/settings'
+    | '/sitemap.xml'
+    | '/welcome'
+    | '/$lang/about'
+    | '/$lang/calculator'
+    | '/$lang/faq'
+    | '/$lang/privacy'
+    | '/$lang/stages'
+    | '/$lang/'
+    | '/$lang/plans/$plan'
+    | '/$lang/plans/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/history' | '/login' | '/onboarding' | '/settings' | '/welcome'
-  id:
-    | '__root__'
+  to:
     | '/'
     | '/history'
     | '/login'
     | '/onboarding'
+    | '/robots.txt'
     | '/settings'
+    | '/sitemap.xml'
     | '/welcome'
+    | '/$lang/about'
+    | '/$lang/calculator'
+    | '/$lang/faq'
+    | '/$lang/privacy'
+    | '/$lang/stages'
+    | '/$lang'
+    | '/$lang/plans/$plan'
+    | '/$lang/plans'
+  id:
+    | '__root__'
+    | '/'
+    | '/$lang'
+    | '/history'
+    | '/login'
+    | '/onboarding'
+    | '/robots.txt'
+    | '/settings'
+    | '/sitemap.xml'
+    | '/welcome'
+    | '/$lang/about'
+    | '/$lang/calculator'
+    | '/$lang/faq'
+    | '/$lang/privacy'
+    | '/$lang/stages'
+    | '/$lang/'
+    | '/$lang/plans/$plan'
+    | '/$lang/plans/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  LangRoute: typeof LangRouteWithChildren
   HistoryRoute: typeof HistoryRoute
   LoginRoute: typeof LoginRoute
   OnboardingRoute: typeof OnboardingRoute
+  RobotsDottxtRoute: typeof RobotsDottxtRoute
   SettingsRoute: typeof SettingsRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   WelcomeRoute: typeof WelcomeRoute
 }
 
@@ -104,6 +248,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$lang': {
+      id: '/$lang'
+      path: '/$lang'
+      fullPath: '/$lang'
+      preLoaderRoute: typeof LangRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/history': {
@@ -127,11 +278,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OnboardingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/settings': {
       id: '/settings'
       path: '/settings'
       fullPath: '/settings'
       preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/welcome': {
@@ -141,15 +306,98 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WelcomeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$lang/': {
+      id: '/$lang/'
+      path: '/'
+      fullPath: '/$lang/'
+      preLoaderRoute: typeof LangIndexRouteImport
+      parentRoute: typeof LangRoute
+    }
+    '/$lang/about': {
+      id: '/$lang/about'
+      path: '/about'
+      fullPath: '/$lang/about'
+      preLoaderRoute: typeof LangAboutRouteImport
+      parentRoute: typeof LangRoute
+    }
+    '/$lang/calculator': {
+      id: '/$lang/calculator'
+      path: '/calculator'
+      fullPath: '/$lang/calculator'
+      preLoaderRoute: typeof LangCalculatorRouteImport
+      parentRoute: typeof LangRoute
+    }
+    '/$lang/faq': {
+      id: '/$lang/faq'
+      path: '/faq'
+      fullPath: '/$lang/faq'
+      preLoaderRoute: typeof LangFaqRouteImport
+      parentRoute: typeof LangRoute
+    }
+    '/$lang/privacy': {
+      id: '/$lang/privacy'
+      path: '/privacy'
+      fullPath: '/$lang/privacy'
+      preLoaderRoute: typeof LangPrivacyRouteImport
+      parentRoute: typeof LangRoute
+    }
+    '/$lang/stages': {
+      id: '/$lang/stages'
+      path: '/stages'
+      fullPath: '/$lang/stages'
+      preLoaderRoute: typeof LangStagesRouteImport
+      parentRoute: typeof LangRoute
+    }
+    '/$lang/plans/': {
+      id: '/$lang/plans/'
+      path: '/plans'
+      fullPath: '/$lang/plans/'
+      preLoaderRoute: typeof LangPlansIndexRouteImport
+      parentRoute: typeof LangRoute
+    }
+    '/$lang/plans/$plan': {
+      id: '/$lang/plans/$plan'
+      path: '/plans/$plan'
+      fullPath: '/$lang/plans/$plan'
+      preLoaderRoute: typeof LangPlansPlanRouteImport
+      parentRoute: typeof LangRoute
+    }
   }
 }
 
+interface LangRouteChildren {
+  LangAboutRoute: typeof LangAboutRoute
+  LangCalculatorRoute: typeof LangCalculatorRoute
+  LangFaqRoute: typeof LangFaqRoute
+  LangPrivacyRoute: typeof LangPrivacyRoute
+  LangStagesRoute: typeof LangStagesRoute
+  LangIndexRoute: typeof LangIndexRoute
+  LangPlansPlanRoute: typeof LangPlansPlanRoute
+  LangPlansIndexRoute: typeof LangPlansIndexRoute
+}
+
+const LangRouteChildren: LangRouteChildren = {
+  LangAboutRoute: LangAboutRoute,
+  LangCalculatorRoute: LangCalculatorRoute,
+  LangFaqRoute: LangFaqRoute,
+  LangPrivacyRoute: LangPrivacyRoute,
+  LangStagesRoute: LangStagesRoute,
+  LangIndexRoute: LangIndexRoute,
+  LangPlansPlanRoute: LangPlansPlanRoute,
+  LangPlansIndexRoute: LangPlansIndexRoute,
+}
+
+const LangRouteWithChildren = LangRoute._addFileChildren(LangRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  LangRoute: LangRouteWithChildren,
   HistoryRoute: HistoryRoute,
   LoginRoute: LoginRoute,
   OnboardingRoute: OnboardingRoute,
+  RobotsDottxtRoute: RobotsDottxtRoute,
   SettingsRoute: SettingsRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   WelcomeRoute: WelcomeRoute,
 }
 export const routeTree = rootRouteImport

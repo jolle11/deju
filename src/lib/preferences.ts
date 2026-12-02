@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import { LOCALES, type Locale, MESSAGES, type MessageKey } from './messages'
 import { currentUser, pb, users } from './pb'
+import { isPublicPath } from './public-pages'
 
 export const THEMES = ['system', 'light', 'dark'] as const
 export type ThemePref = (typeof THEMES)[number]
@@ -150,7 +151,8 @@ function applyToDocument() {
   // The custom palette is derived from this base color in styles.css.
   if (prefs.accent === 'custom') root.style.setProperty('--custom-accent', prefs.customColor)
   else root.style.removeProperty('--custom-accent')
-  root.lang = resolveLocale(prefs.language)
+  // Public pages carry their language in the URL; the root route sets it.
+  if (!isPublicPath(location.pathname)) root.lang = resolveLocale(prefs.language)
   // Tint the browser/OS chrome to match the background.
   const color = getComputedStyle(root).getPropertyValue('--bg-base').trim()
   for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
@@ -181,6 +183,9 @@ function syncResolvedLocale() {
       .catch(() => {})
 }
 
+/** The language the app UI is shown in right now (client only). */
+export const currentLocale = () => resolveLocale(prefs.language)
+
 export type Translate = (key: MessageKey, vars?: Record<string, string | number>) => string
 
 export function useI18n() {
@@ -194,11 +199,15 @@ export function useI18n() {
     () => resolveLocale(language),
     () => 'es' as Locale,
   )
+  return { t: translator(locale), locale }
+}
+
+/** A translate function pinned to one locale (public pages take it from the URL). */
+export function translator(locale: Locale): Translate {
   const messages = MESSAGES[locale]
-  const t: Translate = (key, vars) => {
+  return (key, vars) => {
     let text: string = messages[key] ?? MESSAGES.es[key]
     if (vars) for (const [k, v] of Object.entries(vars)) text = text.replaceAll(`{${k}}`, String(v))
     return text
   }
-  return { t, locale }
 }
