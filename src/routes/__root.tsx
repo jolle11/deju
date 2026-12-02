@@ -51,6 +51,14 @@ export const Route = createRootRoute({
       { rel: 'icon', href: '/icon-192.png', type: 'image/png', sizes: '192x192' },
       { rel: 'apple-touch-icon', href: '/apple-touch-icon.png', sizes: '180x180' },
     ],
+    scripts: [
+      // Umami analytics.
+      {
+        defer: true,
+        src: 'https://umamis.up.railway.app/script.js',
+        'data-website-id': '215ed509-80d4-4c9b-bcbe-27f49348576c',
+      },
+    ],
   }),
   shellComponent: RootDocument,
 })
