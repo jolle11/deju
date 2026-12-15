@@ -46,7 +46,7 @@ cd worker && npm run dev
 Las notificaciones push en iOS solo funcionan con la PWA instalada en la pantalla de inicio.
 
 ## SEO
-- Páginas públicas prerenderizadas en `/es`, `/ca`, `/en` (landing, planes, fases, calculadora, FAQ, sobre, privacidad). La lista vive en `src/lib/public-pages.ts` y el texto en `src/lib/seo-content.ts`.
+- Páginas públicas prerenderizadas en cada idioma de `PUBLIC_LOCALES`: `/es`, `/ca`, `/en`, `/fr`, `/de`, `/pt`, `/nl`, `/it`, `/gl`, `/eu` (landing, planes, fases, calculadora, FAQ, sobre, privacidad). La lista vive en `src/lib/public-pages.ts` y el texto en `src/lib/seo-content.ts` (es/ca/en) y `src/lib/locales/<idioma>.ts` (el resto, junto a los textos de la app).
 - `/robots.txt` y `/sitemap.xml` son rutas de servidor (`src/routes/robots[.]txt.ts`, `src/routes/sitemap[.]xml.ts`).
 - Tras el primer deploy: da de alta el dominio en Google Search Console y Bing Webmaster Tools y envía `https://<tu-dominio>/sitemap.xml`.
 - Comprueba la vista previa social con el [Sharing Debugger de Facebook](https://developers.facebook.com/tools/debug/) y el [Rich Results Test](https://search.google.com/test/rich-results).

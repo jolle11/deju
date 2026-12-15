@@ -1,4 +1,11 @@
 import type { ZoneId } from '../../worker/src/zone-starts.ts'
+import * as de from './locales/de'
+import * as eu from './locales/eu'
+import * as fr from './locales/fr'
+import * as gl from './locales/gl'
+import * as it from './locales/it'
+import * as nl from './locales/nl'
+import * as pt from './locales/pt'
 import type { PlanSlug, PublicLocale } from './public-pages'
 
 type Faq = { q: string; a: string }
@@ -267,7 +274,7 @@ const es: SeoCopy = {
     body: [
       'Deju nace para que llevar el ayuno intermitente sea tan sencillo como pulsar un botón: inicias el ayuno, ves en qué fase está tu cuerpo y recibes un aviso cuando llegas a tu objetivo.',
       'Funciona en el navegador y se instala en el móvil como una app. Tu historial, rachas y estadísticas se sincronizan entre tus dispositivos.',
-      'Deju está disponible en español, catalán e inglés, es gratis y no tiene anuncios.',
+      'Deju está disponible en español, catalán, inglés, francés, alemán, portugués, neerlandés, italiano, gallego y euskera, es gratis y no tiene anuncios.',
     ],
   },
   privacy: {
@@ -278,6 +285,7 @@ const es: SeoCopy = {
       'Para usar Deju necesitas una cuenta con tu email. Guardamos tus ayunos, tus preferencias y, si activas el seguimiento corporal, tus registros de peso y cintura.',
       'Si activas las notificaciones, guardamos la suscripción push de tu dispositivo para poder enviarte los recordatorios.',
       'Tus datos solo se usan para que la app funcione. No hay anuncios ni rastreadores de terceros y no vendemos tus datos.',
+      'Para saber cuántas personas visitan la web usamos Umami, una analítica anónima sin cookies alojada en nuestros propios servidores.',
       'Puedes exportar tus ayunos desde Ajustes en cualquier momento.',
     ],
   },
@@ -468,7 +476,7 @@ const ca: SeoCopy = {
     body: [
       'Deju neix perquè portar el dejuni intermitent sigui tan senzill com prémer un botó: comences el dejuni, veus en quina fase és el teu cos i reps un avís quan arribes a l’objectiu.',
       'Funciona al navegador i s’instal·la al mòbil com una app. L’historial, les ratxes i les estadístiques se sincronitzen entre els teus dispositius.',
-      'Deju està disponible en català, castellà i anglès, és gratis i no té anuncis.',
+      'Deju està disponible en català, castellà, anglès, francès, alemany, portuguès, neerlandès, italià, gallec i basc, és gratis i no té anuncis.',
     ],
   },
   privacy: {
@@ -479,6 +487,7 @@ const ca: SeoCopy = {
       'Per fer servir Deju necessites un compte amb el teu email. Guardem els teus dejunis, les preferències i, si actives el seguiment corporal, els registres de pes i cintura.',
       'Si actives les notificacions, guardem la subscripció push del dispositiu per poder enviar-te els recordatoris.',
       'Les dades només es fan servir perquè l’app funcioni. No hi ha anuncis ni rastrejadors de tercers i no venem les teves dades.',
+      'Per saber quantes persones visiten el web fem servir Umami, una analítica anònima sense galetes allotjada als nostres propis servidors.',
       'Pots exportar els teus dejunis des d’Ajustos en qualsevol moment.',
     ],
   },
@@ -666,7 +675,7 @@ const en: SeoCopy = {
     body: [
       'Deju exists to make intermittent fasting as easy as pressing a button: start your fast, see which stage your body is in, and get a reminder when you reach your goal.',
       'It runs in the browser and installs on your phone like an app. Your history, streaks and stats sync across your devices.',
-      'Deju is available in English, Spanish and Catalan, is free and has no ads.',
+      'Deju is available in English, Spanish, Catalan, French, German, Portuguese, Dutch, Italian, Galician and Basque, is free and has no ads.',
     ],
   },
   privacy: {
@@ -677,9 +686,21 @@ const en: SeoCopy = {
       'To use Deju you need an account with your email. We store your fasts, your preferences and, if you turn on body tracking, your weight and waist entries.',
       'If you enable notifications, we store your device’s push subscription so we can send you reminders.',
       'Your data is only used to make the app work. There are no ads or third-party trackers and we don’t sell your data.',
+      'To know how many people visit the site we use Umami, anonymous cookie-free analytics hosted on our own servers.',
       'You can export your fasts from Settings at any time.',
     ],
   },
 }
 
-export const SEO_COPY: Record<PublicLocale, SeoCopy> = { es, ca, en }
+export const SEO_COPY: Record<PublicLocale, SeoCopy> = {
+  es,
+  ca,
+  en,
+  fr: fr.seo,
+  de: de.seo,
+  pt: pt.seo,
+  nl: nl.seo,
+  it: it.seo,
+  gl: gl.seo,
+  eu: eu.seo,
+}

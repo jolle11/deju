@@ -9,7 +9,18 @@ export const SITE_URL = (import.meta.env.VITE_SITE_URL ?? '').replace(/\/+$/, ''
 
 export const absoluteUrl = (path: string, origin = SITE_URL) => `${origin}${path}`
 
-const OG_LOCALE: Record<PublicLocale, string> = { es: 'es_ES', ca: 'ca_ES', en: 'en_US' }
+const OG_LOCALE: Record<PublicLocale, string> = {
+  es: 'es_ES',
+  ca: 'ca_ES',
+  en: 'en_US',
+  fr: 'fr_FR',
+  de: 'de_DE',
+  pt: 'pt_PT',
+  nl: 'nl_NL',
+  it: 'it_IT',
+  gl: 'gl_ES',
+  eu: 'eu_ES',
+}
 
 type HeadInput = {
   lang: PublicLocale
@@ -39,10 +50,6 @@ export function seoHead({ lang, subpath, title, description, jsonLd = [] }: Head
       { property: 'og:image:height', content: '630' },
       { property: 'og:image:alt', content: 'Deju' },
       { property: 'og:locale', content: OG_LOCALE[lang] },
-      ...PUBLIC_LOCALES.filter((l) => l !== lang).map((l) => ({
-        property: 'og:locale:alternate',
-        content: OG_LOCALE[l],
-      })),
       { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'twitter:title', content: title },
       { name: 'twitter:description', content: description },
@@ -79,4 +86,12 @@ export function breadcrumbLd(items: { name: string; path: string }[]) {
       item: absoluteUrl(it.path),
     })),
   }
+}
+
+/**
+ * `og:locale:alternate` repeats one property, and the router's head() keeps only
+ * one meta per property, so the public layout renders these (React hoists them).
+ */
+export function ogLocaleAlternates(lang: PublicLocale) {
+  return PUBLIC_LOCALES.filter((l) => l !== lang).map((l) => OG_LOCALE[l])
 }

@@ -2,10 +2,10 @@
  * Public, indexable pages. Dependency-free so vite.config.ts can import it to
  * prerender them and the sitemap can list them.
  */
-export const PUBLIC_LOCALES = ['es', 'ca', 'en'] as const
+export const PUBLIC_LOCALES = ['es', 'ca', 'en', 'fr', 'de', 'pt', 'nl', 'it', 'gl', 'eu'] as const
 export type PublicLocale = (typeof PUBLIC_LOCALES)[number]
 
-/** Language for `x-default`: the one most visitors outside es/ca can read. */
+/** Language for `x-default`: the one most visitors outside the supported languages can read. */
 export const DEFAULT_PUBLIC_LOCALE: PublicLocale = 'en'
 
 export const PLAN_SLUGS = ['14-10', '16-8', '18-6', '20-4', 'omad'] as const
@@ -28,5 +28,5 @@ export function publicPaths() {
 }
 
 export function isPublicPath(pathname: string) {
-  return /^\/(es|ca|en)(\/|$)/.test(pathname)
+  return new RegExp(`^/(${PUBLIC_LOCALES.join('|')})(/|$)`).test(pathname)
 }

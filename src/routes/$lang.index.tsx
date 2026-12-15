@@ -4,7 +4,7 @@ import { StartCta, usePublicLang } from '#/components/public-cta'
 import { PLANS } from '#/lib/plans'
 import { translator } from '#/lib/preferences'
 import { asLocale } from '#/lib/public-lang'
-import { PLAN_SLUGS } from '#/lib/public-pages'
+import { PLAN_SLUGS, PUBLIC_LOCALES } from '#/lib/public-pages'
 import { absoluteUrl, seoHead } from '#/lib/seo'
 import { SEO_COPY } from '#/lib/seo-content'
 import { ZONES } from '#/lib/zones'
@@ -28,7 +28,7 @@ export const Route = createFileRoute('/$lang/')({
           description: copy.landing.description,
           applicationCategory: 'HealthApplication',
           operatingSystem: 'Web, iOS, Android',
-          inLanguage: ['es', 'ca', 'en'],
+          inLanguage: [...PUBLIC_LOCALES],
           image: absoluteUrl('/icon-512.png'),
           offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
         },

@@ -1,7 +1,10 @@
 import { createFileRoute, Link, notFound, Outlet, useLocation } from '@tanstack/react-router'
+import { Languages } from 'lucide-react'
+import { useEffect, useRef } from 'react'
 import { usePublicLang } from '#/components/public-cta'
 import { LOCALE_NAMES } from '#/lib/messages'
 import { PUBLIC_LOCALES, type PublicLocale } from '#/lib/public-pages'
+import { ogLocaleAlternates } from '#/lib/seo'
 import { SEO_COPY } from '#/lib/seo-content'
 import { useLoggedIn } from '#/lib/use-logged-in'
 import { cn } from '#/lib/utils'
@@ -22,9 +25,13 @@ function PublicLayout() {
   const subpath = pathname.replace(/^\/[a-z]{2}/, '').replace(/\/$/, '')
   const loggedIn = useLoggedIn()
   const navLink = 'text-muted-foreground no-underline hover:text-foreground'
+  const langMenu = useCloseOnOutside()
 
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-10 px-6 pt-[calc(1.5rem+env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] lg:max-w-5xl lg:px-12 lg:pt-10">
+      {ogLocaleAlternates(lang).map((locale) => (
+        <meta key={locale} property="og:locale:alternate" content={locale} />
+      ))}
       <header className="flex flex-wrap items-center justify-between gap-4">
         <Link
           to="/$lang"
@@ -34,19 +41,36 @@ function PublicLayout() {
         >
           Deju
         </Link>
-        <nav aria-label={copy.nav.language} className="flex items-center gap-3 text-sm font-bold">
-          {PUBLIC_LOCALES.map((l) => (
-            <a
-              key={l}
-              href={`/${l}${subpath}`}
-              hrefLang={l}
-              lang={l}
-              aria-current={l === lang ? 'page' : undefined}
-              className={cn(navLink, l === lang && 'text-foreground underline underline-offset-4')}
+        <nav className="flex items-center gap-3 text-sm font-bold">
+          {/* Plain links (no JS needed) so crawlers see every translation. */}
+          <details ref={langMenu} className="relative">
+            <summary
+              aria-label={copy.nav.language}
+              className={cn(navLink, 'flex cursor-pointer list-none items-center gap-1')}
             >
-              {LOCALE_NAMES[l]}
-            </a>
-          ))}
+              <Languages className="size-4" aria-hidden />
+              {LOCALE_NAMES[lang]}
+            </summary>
+            <ul className="absolute left-0 z-10 mt-2 flex min-w-40 flex-col rounded-xl border border-border bg-background p-1 shadow-lg">
+              {PUBLIC_LOCALES.map((l) => (
+                <li key={l}>
+                  <a
+                    href={`/${l}${subpath}`}
+                    hrefLang={l}
+                    lang={l}
+                    aria-current={l === lang ? 'page' : undefined}
+                    className={cn(
+                      navLink,
+                      'block rounded-lg px-3 py-2 hover:bg-muted',
+                      l === lang && 'text-foreground',
+                    )}
+                  >
+                    {LOCALE_NAMES[l]}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
           <Link
             to={loggedIn ? '/' : '/login'}
             className="rounded-full border border-input px-4 py-2 text-foreground no-underline hover:bg-muted"
@@ -86,4 +110,27 @@ function PublicLayout() {
       </footer>
     </div>
   )
+}
+
+/** A <details> menu that closes on a click outside it or on Escape. */
+function useCloseOnOutside() {
+  const ref = useRef<HTMLDetailsElement>(null)
+  useEffect(() => {
+    const close = (e: Event) => {
+      const el = ref.current
+      if (!el?.open) return
+      if (e instanceof KeyboardEvent) {
+        if (e.key !== 'Escape') return
+        el.open = false
+        el.querySelector('summary')?.focus()
+      } else if (!el.contains(e.target as Node)) el.open = false
+    }
+    document.addEventListener('pointerdown', close)
+    document.addEventListener('keydown', close)
+    return () => {
+      document.removeEventListener('pointerdown', close)
+      document.removeEventListener('keydown', close)
+    }
+  }, [])
+  return ref
 }

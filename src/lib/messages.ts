@@ -1,3 +1,11 @@
+import * as de from './locales/de'
+import * as eu from './locales/eu'
+import * as fr from './locales/fr'
+import * as gl from './locales/gl'
+import * as it from './locales/it'
+import * as nl from './locales/nl'
+import * as pt from './locales/pt'
+
 /** Spanish is the source of truth: other locales must define the same keys. */
 const es = {
   'app.name': 'Deju',
@@ -274,7 +282,7 @@ const es = {
 } as const
 
 export type MessageKey = keyof typeof es
-type Messages = Record<MessageKey, string>
+export type Messages = Record<MessageKey, string>
 
 const ca: Messages = {
   'app.name': 'Deju',
@@ -824,10 +832,32 @@ const en: Messages = {
   'data.err.read': 'Could not read the file.',
 }
 
-export const LOCALES = ['es', 'ca', 'en'] as const
+export const LOCALES = ['es', 'ca', 'en', 'fr', 'de', 'pt', 'nl', 'it', 'gl', 'eu'] as const
 export type Locale = (typeof LOCALES)[number]
 
 /** Each language's own name, shown in the picker. */
-export const LOCALE_NAMES: Record<Locale, string> = { es: 'Español', ca: 'Català', en: 'English' }
+export const LOCALE_NAMES: Record<Locale, string> = {
+  es: 'Español',
+  ca: 'Català',
+  en: 'English',
+  fr: 'Français',
+  de: 'Deutsch',
+  pt: 'Português',
+  nl: 'Nederlands',
+  it: 'Italiano',
+  gl: 'Galego',
+  eu: 'Euskara',
+}
 
-export const MESSAGES: Record<Locale, Messages> = { es, ca, en }
+export const MESSAGES: Record<Locale, Messages> = {
+  es,
+  ca,
+  en,
+  fr: fr.messages,
+  de: de.messages,
+  pt: pt.messages,
+  nl: nl.messages,
+  it: it.messages,
+  gl: gl.messages,
+  eu: eu.messages,
+}
