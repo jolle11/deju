@@ -66,6 +66,39 @@ export const Route = createRootRoute({
 /** Applies the cached theme before first paint so there is no light/dark flash. */
 const THEME_BOOT_SCRIPT = `try{var p=JSON.parse(localStorage.getItem(${JSON.stringify(STORAGE_KEY)})||'{}');var t=p.theme||'system';var d=t==='dark'||t==='light'?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.classList.toggle('dark',d);var a=p.theme===''?'default':${JSON.stringify(ACCENTS)}.includes(p.accent)?p.accent:'default';r.dataset.theme=a;r.dataset.accent=a;if(a==='custom'&&/^#[0-9a-f]{6}$/i.test(p.customColor))r.style.setProperty('--custom-accent',p.customColor);if(p.language&&!/^\\/(es|ca|en)(\\/|$)/.test(location.pathname))r.lang=p.language}catch(e){}`
 
+/**
+ * iOS standalone PWAs launch with a viewport that stops short of the screen
+ * bottom, leaving a blank strip until the first scroll (WebKit bug, iOS 26).
+ * A 1px scroll and back right after launch makes WebKit recompute it. The
+ * page may be too short to scroll, so it is briefly made 1px taller.
+ */
+function useIosStandaloneViewportFix() {
+  useEffect(() => {
+    const standalone = (navigator as Navigator & { standalone?: boolean }).standalone === true
+    if (!standalone) return
+    const root = document.documentElement
+    const nudge = () => {
+      const previous = root.style.minHeight
+      root.style.minHeight = 'calc(100% + 1px)'
+      window.scrollTo(0, 1)
+      requestAnimationFrame(() => {
+        window.scrollTo(0, 0)
+        root.style.minHeight = previous
+      })
+    }
+    // Run after the first layout, and again when the app returns from the background.
+    const timer = setTimeout(nudge, 50)
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') setTimeout(nudge, 50)
+    }
+    document.addEventListener('visibilitychange', onVisible)
+    return () => {
+      clearTimeout(timer)
+      document.removeEventListener('visibilitychange', onVisible)
+    }
+  }, [])
+}
+
 function useServiceWorker() {
   useEffect(() => {
     if (!('serviceWorker' in navigator)) return
@@ -90,6 +123,7 @@ function useSessionRefresh() {
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   useServiceWorker()
+  useIosStandaloneViewportFix()
   useSessionRefresh()
 
   // Public pages are prerendered in the language of their URL.
