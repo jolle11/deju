@@ -161,7 +161,7 @@ function Dropdown<T extends string>({
             show()
           }
         }}
-        className={`flex items-center gap-1.5 rounded-full border border-input text-sm font-bold text-foreground transition-colors hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none ${sidebar ? (collapsed ? 'mx-auto p-2.5' : 'w-full py-2 px-3') : 'p-2 lg:py-1.5 lg:px-2.5'} ${open ? 'bg-muted/60' : ''}`}
+        className={`flex items-center gap-1.5 glass rounded-full text-sm font-bold text-foreground transition-colors hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none ${sidebar ? (collapsed ? 'mx-auto p-2.5' : 'w-full py-2 px-3') : 'p-2 lg:py-1.5 lg:px-2.5'} ${open ? 'bg-muted/60' : ''}`}
       >
         <TriggerIcon className="size-4 text-muted-foreground" />
         {!(sidebar && collapsed) && (

@@ -63,7 +63,7 @@ function Landing() {
           <StartCta />
           <Link
             to="/login"
-            className="rounded-full border border-input px-8 py-4 text-center text-lg font-extrabold text-foreground no-underline hover:bg-muted"
+            className="glass rounded-full px-8 py-4 text-center text-lg font-extrabold text-foreground no-underline hover:bg-muted"
           >
             {t('welcome.login')}
           </Link>
@@ -72,7 +72,7 @@ function Landing() {
 
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {FEATURES.map(({ Icon, title, desc }) => (
-          <li key={title} className="flex flex-col gap-2 rounded-2xl border border-input p-4">
+          <li key={title} className="flex flex-col gap-2 glass-card rounded-3xl p-4">
             <Icon className="size-6 text-[var(--lagoon)]" strokeWidth={2.25} aria-hidden="true" />
             <h2 className="font-display text-lg font-extrabold">{t(title)}</h2>
             <p className="text-sm text-muted-foreground">{t(desc)}</p>
@@ -89,7 +89,7 @@ function Landing() {
               <Link
                 to="/$lang/plans/$plan"
                 params={{ lang, plan: slug }}
-                className="flex h-full flex-col gap-1 rounded-2xl border border-input p-4 text-foreground no-underline hover:bg-muted"
+                className="flex h-full flex-col gap-1 glass-card rounded-3xl p-4 text-foreground no-underline hover:bg-muted"
               >
                 <span className="font-display text-2xl font-extrabold">
                   {copy.plans.items[slug].name}
@@ -108,7 +108,7 @@ function Landing() {
         <p className="text-muted-foreground">{copy.landing.stagesIntro}</p>
         <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {ZONES.map((z) => (
-            <li key={z.id} className="flex flex-col gap-1 rounded-2xl border border-input p-4">
+            <li key={z.id} className="flex flex-col gap-1 glass-card rounded-3xl p-4">
               <span className="text-sm font-bold" style={{ color: z.color }}>
                 {copy.stages.fromHours(z.fromHours)}
               </span>
@@ -128,7 +128,7 @@ function Landing() {
           <Link
             to="/$lang/calculator"
             params={{ lang }}
-            className="flex flex-col gap-1 rounded-2xl border border-input p-4 text-foreground no-underline hover:bg-muted"
+            className="flex flex-col gap-1 glass-card rounded-3xl p-4 text-foreground no-underline hover:bg-muted"
           >
             <span className="font-display text-xl font-extrabold">{copy.nav.calculator}</span>
             <span className="text-sm text-muted-foreground">{copy.landing.calculatorTeaser}</span>
@@ -136,7 +136,7 @@ function Landing() {
           <Link
             to="/$lang/faq"
             params={{ lang }}
-            className="flex flex-col gap-1 rounded-2xl border border-input p-4 text-foreground no-underline hover:bg-muted"
+            className="flex flex-col gap-1 glass-card rounded-3xl p-4 text-foreground no-underline hover:bg-muted"
           >
             <span className="font-display text-xl font-extrabold">{copy.nav.faq}</span>
             <span className="text-sm text-muted-foreground">{copy.landing.faqTeaser}</span>

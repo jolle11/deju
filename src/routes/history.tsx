@@ -168,7 +168,7 @@ function History() {
               <button
                 type="button"
                 onClick={() => setVisible((v) => v + PAGE_SIZE)}
-                className="self-center rounded-full border border-input px-4 py-2 text-sm font-bold"
+                className="self-center glass rounded-full px-4 py-2 text-sm font-bold"
               >
                 {t('history.showMore', { n: items.length - visible })}
               </button>
@@ -214,7 +214,7 @@ function HistorySkeleton() {
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex flex-col-reverse rounded-2xl border border-input px-2 py-3">
+    <div className="flex flex-col-reverse glass-card rounded-3xl px-2 py-3">
       <dt className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{label}</dt>
       <dd className="font-display text-2xl font-extrabold tabular-nums">{value}</dd>
     </div>
@@ -232,7 +232,7 @@ function FastRow({ fast, onClick }: { fast: Fast; onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="flex w-full items-center gap-4 rounded-2xl border border-input px-4 py-3 text-left transition-colors hover:bg-muted/40"
+      className="flex w-full items-center gap-4 glass-card rounded-3xl px-4 py-3 text-left transition-colors hover:bg-muted/40"
     >
       <span className={`size-3 shrink-0 rounded-full ${DOT_CLASS[level ?? 'none']}`}>
         <span className="sr-only">

@@ -73,7 +73,7 @@ function PublicLayout() {
           </details>
           <Link
             to={loggedIn ? '/' : '/login'}
-            className="rounded-full border border-input px-4 py-2 text-foreground no-underline hover:bg-muted"
+            className="glass rounded-full px-4 py-2 text-foreground no-underline hover:bg-muted"
           >
             {loggedIn ? copy.nav.openApp : SEO_COPY[lang].nav.start}
           </Link>

@@ -435,7 +435,7 @@ function ZoneCard({
   const [open, setOpen] = useState(false)
   const name = t(`zone.${zone.id}`)
   return (
-    <div className="flex w-full items-center gap-3 rounded-2xl border border-input px-4 py-3">
+    <div className="flex w-full items-center gap-3 glass-card rounded-3xl px-4 py-3">
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
           <span className="size-3 shrink-0 rounded-full" style={{ backgroundColor: zone.color }} />
@@ -454,7 +454,7 @@ function ZoneCard({
         type="button"
         onClick={() => setOpen(true)}
         aria-label={t('zone.infoFor', { zone: name })}
-        className="grid size-12 shrink-0 place-items-center rounded-full border border-input bg-foreground/5 text-foreground transition-colors hover:bg-foreground/10 active:scale-95"
+        className="grid size-12 shrink-0 place-items-center glass rounded-full text-foreground transition-colors hover:bg-foreground/10 active:scale-95"
       >
         <Info className="size-6" aria-hidden="true" />
       </button>

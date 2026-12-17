@@ -74,7 +74,7 @@ export function BodySection() {
     'w-full rounded-xl border border-input bg-transparent px-3 py-2 text-sm font-semibold'
 
   return (
-    <section className="flex flex-col gap-3 rounded-2xl border border-input p-4">
+    <section className="flex flex-col gap-3 glass-card rounded-3xl p-4">
       <header className="flex items-baseline justify-between">
         <h2 className="font-display text-lg font-extrabold">{t('body.title')}</h2>
         {change !== null && (

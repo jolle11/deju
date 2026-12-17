@@ -41,7 +41,7 @@ export function ConfirmDialog({
           data-dialog-initial-focus
           onClick={onClose}
           disabled={busy}
-          className="flex-1 rounded-full border border-input px-4 py-3 font-bold disabled:opacity-50"
+          className="flex-1 glass rounded-full px-4 py-3 font-bold disabled:opacity-50"
         >
           {t('common.cancel')}
         </button>

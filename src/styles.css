@@ -455,3 +455,114 @@ a {
     color: var(--sea-ink);
   }
 }
+
+/* ---------- Liquid glass ---------- */
+:root {
+  --glass-tint: rgba(255, 255, 255, 0.52);
+  --glass-tint-strong: rgba(255, 255, 255, 0.72);
+  --glass-edge: rgba(255, 255, 255, 0.9);
+  --glass-edge-dim: rgba(255, 255, 255, 0.25);
+  --glass-shade: rgba(20, 30, 40, 0.08);
+  --glass-blob-a: color-mix(in oklab, var(--lagoon) 38%, transparent);
+  --glass-blob-b: color-mix(in oklab, #8fb8ff 40%, transparent);
+  --glass-blob-c: color-mix(in oklab, #ffb3d1 34%, transparent);
+}
+:root.dark {
+  --glass-tint: rgba(255, 255, 255, 0.06);
+  --glass-tint-strong: rgba(40, 40, 46, 0.6);
+  --glass-edge: rgba(255, 255, 255, 0.28);
+  --glass-edge-dim: rgba(255, 255, 255, 0.04);
+  --glass-shade: rgba(0, 0, 0, 0.35);
+  --glass-blob-a: color-mix(in oklab, var(--lagoon) 30%, transparent);
+  --glass-blob-b: color-mix(in oklab, #4f6bff 28%, transparent);
+  --glass-blob-c: color-mix(in oklab, #c4458a 22%, transparent);
+}
+:root[data-theme='default'] {
+  --glass-blob-a: rgba(160, 196, 255, 0.45);
+  --glass-blob-b: rgba(255, 196, 222, 0.4);
+  --glass-blob-c: rgba(180, 240, 220, 0.4);
+}
+:root.dark[data-theme='default'] {
+  --glass-blob-a: rgba(70, 100, 200, 0.28);
+  --glass-blob-b: rgba(180, 70, 140, 0.2);
+  --glass-blob-c: rgba(40, 160, 140, 0.18);
+}
+
+/* Ambient color field the glass refracts. */
+html body,
+:root[data-theme='default'] body {
+  background:
+    radial-gradient(40vmax 40vmax at 8% 6%, var(--glass-blob-a), transparent 70%),
+    radial-gradient(38vmax 38vmax at 96% 30%, var(--glass-blob-b), transparent 70%),
+    radial-gradient(44vmax 44vmax at 30% 100%, var(--glass-blob-c), transparent 70%),
+    var(--bg-base);
+  background-attachment: fixed;
+}
+html body::before,
+html body::after {
+  display: none;
+}
+
+.glass,
+.glass-card {
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(160deg, var(--glass-tint-strong), var(--glass-tint) 55%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid transparent;
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    inset 0 -1px 0 var(--glass-edge-dim),
+    0 10px 30px -8px var(--glass-shade),
+    0 2px 6px var(--glass-shade);
+}
+/* Specular rim: bright top-left edge fading out, like light on curved glass. */
+.glass::before,
+.glass-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    var(--glass-edge),
+    var(--glass-edge-dim) 40%,
+    var(--glass-edge-dim) 60%,
+    var(--glass-edge)
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: -1;
+}
+.glass-card:is(a, button):hover {
+  background: linear-gradient(160deg, var(--glass-tint-strong), var(--glass-tint-strong));
+}
+
+@utility glass-pill-active {
+  background: color-mix(in oklab, var(--lagoon) 18%, var(--glass-tint-strong));
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    0 2px 8px var(--glass-shade);
+}
+
+/* Glossy primary capsules: a liquid highlight on top of the solid accent. */
+.rounded-full.bg-primary,
+.rounded-full.bg-destructive {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.18),
+    0 8px 22px -6px color-mix(in oklab, var(--primary) 55%, transparent);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.18), transparent 55%);
+}
+
+/* Floating bars sit over scrolling content: denser glass keeps labels legible. */
+nav > ul.glass {
+  background: color-mix(in oklab, var(--bg-base) 62%, transparent);
+  -webkit-backdrop-filter: blur(28px) saturate(200%);
+  backdrop-filter: blur(28px) saturate(200%);
+}

@@ -55,11 +55,11 @@ function PlanPage() {
       </header>
 
       <dl className="grid grid-cols-2 gap-3">
-        <div className="rounded-2xl border border-input p-4">
+        <div className="glass-card rounded-3xl p-4">
           <dt className="text-sm text-muted-foreground">{copy.fastLabel}</dt>
           <dd className="font-display text-4xl font-extrabold">{plan.fastHours}h</dd>
         </div>
-        <div className="rounded-2xl border border-input p-4">
+        <div className="glass-card rounded-3xl p-4">
           <dt className="text-sm text-muted-foreground">{copy.windowLabel}</dt>
           <dd className="font-display text-4xl font-extrabold">{plan.windowHours}h</dd>
         </div>
@@ -92,7 +92,7 @@ function PlanPage() {
               <Link
                 to="/$lang/plans/$plan"
                 params={{ lang, plan: s }}
-                className="block rounded-full border border-input px-4 py-2 font-bold text-foreground no-underline hover:bg-muted"
+                className="block glass rounded-full px-4 py-2 font-bold text-foreground no-underline hover:bg-muted"
               >
                 {copy.items[s].name}
               </Link>

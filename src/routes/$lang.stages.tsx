@@ -43,7 +43,7 @@ function Stages() {
         {ZONES.map((z) => (
           <li
             key={z.id}
-            className="flex flex-col gap-2 rounded-2xl border border-input border-l-4 p-5"
+            className="flex flex-col gap-2 glass-card rounded-3xl border-l-4 p-5"
             style={{ borderLeftColor: z.color }}
           >
             <span className="text-sm font-bold" style={{ color: z.color }}>

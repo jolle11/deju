@@ -55,7 +55,7 @@ export function Badges({ stats }: { stats: ReturnType<typeof computeStats> }) {
   const fresh = useNewBadges(unlocked.map((b) => b.id))
 
   return (
-    <section className="rounded-2xl border border-input p-4">
+    <section className="glass-card rounded-3xl p-4">
       <header className="flex items-baseline justify-between">
         <h2 className="font-display text-lg font-extrabold">{t('badges.title')}</h2>
         <span className="text-sm font-semibold text-muted-foreground tabular-nums">

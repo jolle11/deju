@@ -28,7 +28,7 @@ export function AppShell({ title, children }: { title?: string; children: ReactN
     <div className="lg:flex lg:min-h-dvh" {...swipe}>
       <SideNav />
       <main
-        className={`${enter} mx-auto flex min-h-dvh w-full max-w-md flex-col gap-6 px-6 pt-[calc(1.5rem+env(safe-area-inset-top))] pb-[calc(5rem+max(0.25rem,calc(env(safe-area-inset-bottom)-1.5rem)))] lg:max-w-6xl lg:px-12 lg:pt-10 lg:pb-10`}
+        className={`${enter} mx-auto flex min-h-dvh w-full max-w-md flex-col gap-6 px-6 pt-[calc(1.5rem+env(safe-area-inset-top))] pb-[calc(6.5rem+env(safe-area-inset-bottom))] lg:max-w-6xl lg:px-12 lg:pt-10 lg:pb-10`}
       >
         <header className="flex items-center justify-between gap-4">
           {title ? (
@@ -154,7 +154,7 @@ function SideNav() {
 
   return (
     <aside
-      className={`sticky top-0 z-20 hidden h-dvh shrink-0 flex-col gap-8 border-r border-input py-8 transition-[width,padding] duration-200 motion-reduce:transition-none lg:flex ${collapsed ? 'w-20 px-3' : 'w-64 px-5'}`}
+      className={`glass sticky top-4 z-20 my-4 ml-4 hidden h-[calc(100dvh-2rem)] shrink-0 flex-col gap-8 rounded-[2rem] py-8 transition-[width,padding] duration-200 motion-reduce:transition-none lg:flex ${collapsed ? 'w-20 px-3' : 'w-64 px-5'}`}
     >
       <div
         className={`flex h-10 items-center ${collapsed ? 'justify-center' : 'justify-between pl-3'}`}
@@ -190,7 +190,7 @@ function SideNav() {
                 activeOptions={{ exact: true }}
                 aria-label={t(label)}
                 {...tooltipEvents}
-                className={`group/sidebar-action relative flex items-center gap-3 rounded-xl py-2.5 font-bold no-underline !text-muted-foreground hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-[status=active]:bg-muted data-[status=active]:!text-foreground ${collapsed ? 'justify-center px-0' : 'px-3'}`}
+                className={`group/sidebar-action relative flex items-center gap-3 rounded-full py-2.5 font-bold no-underline !text-muted-foreground hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-[status=active]:glass-pill-active data-[status=active]:!text-foreground ${collapsed ? 'justify-center px-0' : 'px-3'}`}
               >
                 <Icon className="size-5 shrink-0" strokeWidth={2.25} aria-hidden="true" />
                 {collapsed ? (
@@ -212,7 +212,7 @@ function SideNav() {
           await logout()
           navigate({ to: '/welcome' })
         }}
-        className={`group/sidebar-action relative -mt-4 flex items-center gap-3 rounded-xl py-2.5 text-left font-bold text-red-500 hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:text-red-400 ${collapsed ? 'justify-center px-0' : 'px-3'}`}
+        className={`group/sidebar-action relative -mt-4 flex items-center gap-3 rounded-full py-2.5 text-left font-bold text-red-500 hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:text-red-400 ${collapsed ? 'justify-center px-0' : 'px-3'}`}
       >
         <LogOut className="size-5 shrink-0" strokeWidth={2.25} aria-hidden="true" />
         {collapsed ? (
@@ -240,17 +240,17 @@ function SidebarTooltip({ label, dismissed }: { label: string; dismissed: boolea
 function BottomNav() {
   const { t } = useI18n()
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-10 border-t border-input bg-background/85 pb-[max(0.25rem,calc(env(safe-area-inset-bottom)-1.5rem))] backdrop-blur-md lg:hidden">
-      <ul className="mx-auto flex max-w-md">
+    <nav className="fixed inset-x-0 bottom-0 z-10 px-5 pb-[max(0.75rem,calc(env(safe-area-inset-bottom)-0.5rem))] lg:hidden">
+      <ul className="glass mx-auto flex max-w-sm rounded-full p-1.5">
         {TABS.map(({ to, label, Icon }) => (
           <li key={to} className="flex-1">
             <Link
               to={to}
               activeOptions={{ exact: true }}
-              className="group/tab flex flex-col items-center gap-1 pt-2 pb-1 text-xs font-bold no-underline !text-muted-foreground data-[status=active]:!text-[var(--lagoon)]"
+              className="group/tab flex flex-col items-center gap-0.5 rounded-full py-1.5 text-[0.7rem] font-bold no-underline !text-muted-foreground transition-colors duration-200 data-[status=active]:glass-pill-active data-[status=active]:!text-foreground"
             >
-              <span className="flex h-8 w-14 items-center justify-center rounded-full transition-colors duration-200 group-data-[status=active]/tab:bg-[color-mix(in_oklab,var(--lagoon)_16%,transparent)]">
-                <Icon className="size-6" strokeWidth={2.25} aria-hidden="true" />
+              <span className="flex h-7 items-center justify-center">
+                <Icon className="size-[1.35rem]" strokeWidth={2.25} aria-hidden="true" />
               </span>
               {t(label)}
             </Link>

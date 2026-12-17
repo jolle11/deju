@@ -28,7 +28,7 @@ export function MonthComparison({ items }: { items: Fast[] }) {
   ]
 
   return (
-    <section className="rounded-2xl border border-input p-4">
+    <section className="glass-card rounded-3xl p-4">
       <h2 className="font-display text-lg font-extrabold">{t('periods.title')}</h2>
       <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4">
         {tiles.map(({ label, value }) => (
@@ -66,7 +66,7 @@ function BarChart({ title, bars }: { title: string; bars: Bar[] }) {
   const active = bars[hover ?? bars.length - 1]
 
   return (
-    <figure className="rounded-2xl border border-input p-4">
+    <figure className="glass-card rounded-3xl p-4">
       <figcaption className="flex flex-col gap-0.5">
         <span className="font-display text-lg font-extrabold">{title}</span>
         <span className="text-sm font-semibold text-muted-foreground tabular-nums">

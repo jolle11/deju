@@ -218,7 +218,7 @@ function Settings() {
             <button
               type="button"
               onClick={signOut}
-              className="self-start rounded-full border border-input px-5 py-2.5 font-bold text-red-500 dark:text-red-400"
+              className="self-start glass rounded-full px-5 py-2.5 font-bold text-red-500 dark:text-red-400"
             >
               {t('settings.logout')}
             </button>
@@ -239,7 +239,7 @@ function Card({
   children: ReactNode
 }) {
   return (
-    <section className="flex flex-col gap-4 rounded-2xl border border-input p-4 lg:p-6">
+    <section className="flex flex-col gap-4 glass-card rounded-3xl p-4 lg:p-6">
       {title && (
         <div>
           <h2 className="font-display text-lg font-extrabold">{title}</h2>

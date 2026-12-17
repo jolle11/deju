@@ -44,7 +44,7 @@ function Plans() {
             <Link
               to="/$lang/plans/$plan"
               params={{ lang, plan: slug }}
-              className="flex flex-col gap-2 rounded-2xl border border-input p-5 text-foreground no-underline hover:bg-muted"
+              className="flex flex-col gap-2 glass-card rounded-3xl p-5 text-foreground no-underline hover:bg-muted"
             >
               <h2 className="font-display text-2xl font-extrabold">
                 {copy.items[slug].name}{' '}

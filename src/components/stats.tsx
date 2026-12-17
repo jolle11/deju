@@ -37,7 +37,7 @@ export function WeeklyChart({
   const active = hover ?? values.length - 1
 
   return (
-    <figure className="rounded-2xl border border-input p-4">
+    <figure className="glass-card rounded-3xl p-4">
       <figcaption className="flex items-baseline justify-between">
         <span className="font-display text-lg font-extrabold">{t('chart.last7')}</span>
         <span className="text-sm font-semibold text-muted-foreground tabular-nums">
@@ -134,7 +134,7 @@ export function MonthCalendar({
   )
 
   return (
-    <section className="rounded-2xl border border-input p-4">
+    <section className="glass-card rounded-3xl p-4">
       <header className="flex items-center justify-between">
         <button
           type="button"
@@ -218,7 +218,7 @@ export function MonthCalendar({
                 setSharing(false)
               }
             }}
-            className="inline-flex items-center gap-2 rounded-full border border-input px-4 py-2 text-sm font-bold disabled:opacity-50"
+            className="inline-flex items-center gap-2 glass rounded-full px-4 py-2 text-sm font-bold disabled:opacity-50"
           >
             <Share2 className="size-4" aria-hidden="true" />
             {t('share.button')}
@@ -284,7 +284,7 @@ export function FastingHeatmap({
   ] as const
 
   return (
-    <section className="rounded-2xl border border-input p-4">
+    <section className="glass-card rounded-3xl p-4">
       <h2 className="font-display text-lg font-extrabold">{t('heatmap.title')}</h2>
       <p className="text-xs text-muted-foreground">{t('heatmap.desc')}</p>
       <div className="mt-3 flex gap-[3px]">

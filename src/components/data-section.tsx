@@ -92,10 +92,10 @@ export function DataSection() {
   }
 
   const button =
-    'inline-flex items-center gap-2 rounded-full border border-input px-4 py-2 text-sm font-bold disabled:opacity-50'
+    'inline-flex items-center gap-2 glass rounded-full px-4 py-2 text-sm font-bold disabled:opacity-50'
 
   return (
-    <section className="flex min-w-0 flex-col gap-4 rounded-2xl border border-input p-4 lg:p-6">
+    <section className="flex min-w-0 flex-col gap-4 glass-card rounded-3xl p-4 lg:p-6">
       <div>
         <h2 className="font-display text-lg font-extrabold">{t('data.title')}</h2>
         <p className="text-sm text-muted-foreground">{t('data.desc')}</p>
@@ -231,7 +231,7 @@ function ImportPreview({
           <button
             type="button"
             onClick={onCancel}
-            className="rounded-full border border-input px-4 py-2 font-bold"
+            className="glass rounded-full px-4 py-2 font-bold"
           >
             {t('common.cancel')}
           </button>

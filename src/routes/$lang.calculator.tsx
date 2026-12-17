@@ -101,10 +101,7 @@ function Calculator() {
       </form>
 
       {end && close && (
-        <section
-          aria-live="polite"
-          className="flex flex-col gap-2 rounded-2xl border border-input p-5"
-        >
+        <section aria-live="polite" className="flex flex-col gap-2 glass-card rounded-3xl p-5">
           <h2 className="text-sm font-bold text-muted-foreground">{c.result}</h2>
           <p className="text-xl">
             {c.fastEnds} <strong className="font-display text-3xl">{end.time}</strong>

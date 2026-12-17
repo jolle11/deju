@@ -96,7 +96,7 @@ function Onboarding() {
             type="button"
             onClick={() => save({ bodyTracking: 'off' }, () => navigate({ to: '/' }))}
             disabled={busy}
-            className="w-full rounded-full border border-input px-6 py-4 text-lg font-extrabold disabled:opacity-50"
+            className="w-full glass rounded-full px-6 py-4 text-lg font-extrabold disabled:opacity-50"
           >
             {t('onboarding.body.no')}
           </button>
