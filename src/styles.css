@@ -488,19 +488,32 @@ a {
   --glass-blob-c: rgba(40, 160, 140, 0.18);
 }
 
-/* Ambient color field the glass refracts. */
+/* Ambient color field the glass refracts. Painted on a fixed layer (iOS
+   ignores background-attachment: fixed and would leave the safe-area strip
+   below the body unpainted), oversized so it also covers overscroll. */
 html body,
 :root[data-theme='default'] body {
-  background:
-    radial-gradient(40vmax 40vmax at 8% 6%, var(--glass-blob-a), transparent 70%),
-    radial-gradient(38vmax 38vmax at 96% 30%, var(--glass-blob-b), transparent 70%),
-    radial-gradient(44vmax 44vmax at 30% 100%, var(--glass-blob-c), transparent 70%),
-    var(--bg-base);
-  background-attachment: fixed;
+  background: transparent;
 }
-html body::before,
+html {
+  background: var(--bg-base);
+}
 html body::after {
   display: none;
+}
+html body::before,
+:root[data-theme='default'] body::before {
+  display: block;
+  content: '';
+  position: fixed;
+  inset: -25vh -10vw;
+  z-index: -1;
+  opacity: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(40vmax 40vmax at 12% 25%, var(--glass-blob-a), transparent 70%),
+    radial-gradient(38vmax 38vmax at 94% 40%, var(--glass-blob-b), transparent 70%),
+    radial-gradient(44vmax 44vmax at 32% 85%, var(--glass-blob-c), transparent 70%);
 }
 
 .glass,
