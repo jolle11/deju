@@ -10,7 +10,11 @@ const TABS = [
   { to: '/', label: 'nav.fast', Icon: Timer },
   { to: '/history', label: 'nav.history', Icon: History },
   { to: '/settings', label: 'nav.settings', Icon: Settings },
-] as const satisfies readonly { to: string; label: MessageKey; Icon: unknown }[]
+] as const satisfies readonly {
+  to: string
+  label: MessageKey
+  Icon: unknown
+}[]
 
 const SIDEBAR_STORAGE_KEY = 'deju-sidebar-collapsed'
 let lastTabIndex = -1
@@ -153,75 +157,81 @@ function SideNav() {
   const toggleLabel = t(collapsed ? 'nav.expand' : 'nav.collapse')
 
   return (
-    <aside
-      className={`glass sticky top-4 z-20 my-4 ml-4 hidden h-[calc(100dvh-2rem)] shrink-0 flex-col gap-8 rounded-[2rem] py-8 transition-[width,padding] duration-200 motion-reduce:transition-none lg:flex ${collapsed ? 'w-20 px-3' : 'w-64 px-5'}`}
+    // Fixed to the viewport (top-4/bottom-4) so it always fits the visible
+    // height; the spacer keeps its room in the flex layout.
+    <div
+      className={`ml-4 hidden shrink-0 transition-[width] duration-200 motion-reduce:transition-none lg:block ${collapsed ? 'w-20' : 'w-64'}`}
     >
-      <div
-        className={`flex h-10 items-center ${collapsed ? 'justify-center' : 'justify-between pl-3'}`}
+      <aside
+        className={`glass fixed top-4 bottom-4 left-4 z-20 flex flex-col gap-8 rounded-[2rem] py-8 transition-[width,padding] duration-200 motion-reduce:transition-none ${collapsed ? 'w-20 px-3' : 'w-64 px-5'}`}
       >
-        {!collapsed && (
-          <span className="font-display text-3xl font-extrabold tracking-tight">
-            {t('app.name')}
-          </span>
-        )}
+        <div
+          className={`flex h-10 items-center ${collapsed ? 'justify-center' : 'justify-between pl-3'}`}
+        >
+          {!collapsed && (
+            <span className="font-display text-3xl font-extrabold tracking-tight">
+              {t('app.name')}
+            </span>
+          )}
+          <button
+            type="button"
+            onClick={toggle}
+            aria-label={toggleLabel}
+            aria-expanded={!collapsed}
+            aria-controls="desktop-navigation"
+            {...tooltipEvents}
+            className="group/sidebar-action relative flex size-10 shrink-0 items-center justify-center rounded-xl text-muted-foreground hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {collapsed ? (
+              <PanelLeftOpen className="size-5" aria-hidden="true" />
+            ) : (
+              <PanelLeftClose className="size-5" aria-hidden="true" />
+            )}
+            <SidebarTooltip label={toggleLabel} dismissed={tooltipDismissed} />
+          </button>
+        </div>
+        <nav id="desktop-navigation">
+          <ul className="flex flex-col gap-1">
+            {TABS.map(({ to, label, Icon }) => (
+              <li key={to}>
+                <Link
+                  to={to}
+                  activeOptions={{ exact: true }}
+                  aria-label={t(label)}
+                  {...tooltipEvents}
+                  className={`group/sidebar-action relative flex items-center gap-3 rounded-full py-2.5 font-bold no-underline !text-muted-foreground hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-[status=active]:glass-pill-active data-[status=active]:!text-foreground ${collapsed ? 'justify-center px-0' : 'px-3'}`}
+                >
+                  <Icon className="size-5 shrink-0" strokeWidth={2.25} aria-hidden="true" />
+                  {collapsed ? (
+                    <SidebarTooltip label={t(label)} dismissed={tooltipDismissed} />
+                  ) : (
+                    t(label)
+                  )}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <QuickPrefs variant="sidebar" collapsed={collapsed} className="mt-auto" />
         <button
           type="button"
-          onClick={toggle}
-          aria-label={toggleLabel}
-          aria-expanded={!collapsed}
-          aria-controls="desktop-navigation"
+          aria-label={t('settings.logout')}
           {...tooltipEvents}
-          className="group/sidebar-action relative flex size-10 shrink-0 items-center justify-center rounded-xl text-muted-foreground hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          onClick={async () => {
+            await logout()
+            navigate({ to: '/welcome' })
+          }}
+          className={`group/sidebar-action relative -mt-4 flex items-center gap-3 rounded-full py-2.5 text-left font-bold text-red-500 hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:text-red-400 ${collapsed ? 'justify-center px-0' : 'px-3'}`}
         >
+          <LogOut className="size-5 shrink-0" strokeWidth={2.25} aria-hidden="true" />
           {collapsed ? (
-            <PanelLeftOpen className="size-5" aria-hidden="true" />
+            <SidebarTooltip label={t('settings.logout')} dismissed={tooltipDismissed} />
           ) : (
-            <PanelLeftClose className="size-5" aria-hidden="true" />
+            t('settings.logout')
           )}
-          <SidebarTooltip label={toggleLabel} dismissed={tooltipDismissed} />
         </button>
-      </div>
-      <nav id="desktop-navigation">
-        <ul className="flex flex-col gap-1">
-          {TABS.map(({ to, label, Icon }) => (
-            <li key={to}>
-              <Link
-                to={to}
-                activeOptions={{ exact: true }}
-                aria-label={t(label)}
-                {...tooltipEvents}
-                className={`group/sidebar-action relative flex items-center gap-3 rounded-full py-2.5 font-bold no-underline !text-muted-foreground hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-[status=active]:glass-pill-active data-[status=active]:!text-foreground ${collapsed ? 'justify-center px-0' : 'px-3'}`}
-              >
-                <Icon className="size-5 shrink-0" strokeWidth={2.25} aria-hidden="true" />
-                {collapsed ? (
-                  <SidebarTooltip label={t(label)} dismissed={tooltipDismissed} />
-                ) : (
-                  t(label)
-                )}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      <QuickPrefs variant="sidebar" collapsed={collapsed} className="mt-auto" />
-      <button
-        type="button"
-        aria-label={t('settings.logout')}
-        {...tooltipEvents}
-        onClick={async () => {
-          await logout()
-          navigate({ to: '/welcome' })
-        }}
-        className={`group/sidebar-action relative -mt-4 flex items-center gap-3 rounded-full py-2.5 text-left font-bold text-red-500 hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:text-red-400 ${collapsed ? 'justify-center px-0' : 'px-3'}`}
-      >
-        <LogOut className="size-5 shrink-0" strokeWidth={2.25} aria-hidden="true" />
-        {collapsed ? (
-          <SidebarTooltip label={t('settings.logout')} dismissed={tooltipDismissed} />
-        ) : (
-          t('settings.logout')
-        )}
-      </button>
-    </aside>
+      </aside>
+    </div>
   )
 }
 
