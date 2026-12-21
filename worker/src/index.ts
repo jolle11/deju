@@ -24,6 +24,8 @@ const STALE_REMINDER_MS = 6 * 3_600_000
 const LOG_RETENTION_MS = 30 * 24 * 3_600_000
 const PRUNE_EVERY_MS = 24 * 3_600_000
 let lastPrune = 0
+/** Deletes run this many at a time, to go faster without flooding PocketBase. */
+const PRUNE_BATCH_SIZE = 10
 
 /** Deletes old notification_log rows of ended fasts, once a day. */
 async function pruneLogs(now: Date) {
@@ -34,7 +36,13 @@ async function pruneLogs(now: Date) {
     filter: pb.filter('fast.endedAt != "" && sentAt < {:before}', { before }),
     fields: 'id',
   })
-  for (const log of old) await pb.collection('notification_log').delete(log.id)
+  for (let i = 0; i < old.length; i += PRUNE_BATCH_SIZE) {
+    await Promise.all(
+      old
+        .slice(i, i + PRUNE_BATCH_SIZE)
+        .map((log) => pb.collection('notification_log').delete(log.id)),
+    )
+  }
   if (old.length > 0) console.log(`pruned ${old.length} old notification logs`)
 }
 
