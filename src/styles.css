@@ -552,6 +552,13 @@ html body::before,
   pointer-events: none;
   z-index: -1;
 }
+/* Each glass card is its own stacking context (isolation + backdrop-filter),
+   so a popover inside one would paint under the following cards. Lift the
+   card that holds an open dropdown above its siblings. */
+.glass:has([aria-expanded='true']),
+.glass-card:has([aria-expanded='true']) {
+  z-index: 30;
+}
 .glass-card:is(a, button):hover {
   background: linear-gradient(160deg, var(--glass-tint-strong), var(--glass-tint-strong));
 }
