@@ -8,10 +8,10 @@ import { nitro } from 'nitro/vite'
 import { defineConfig } from 'vite'
 import { publicPaths } from './src/lib/public-pages'
 
-const config = defineConfig({
+const config = defineConfig(({ command }) => ({
   resolve: { tsconfigPaths: true },
   plugins: [
-    devtools(),
+    command === 'serve' && devtools(),
     nitro({ rollupConfig: { external: [/^@sentry\//] } }),
     tailwindcss(),
     tanstackStart({
@@ -22,6 +22,6 @@ const config = defineConfig({
     }),
     viteReact(),
   ],
-})
+}))
 
 export default config
