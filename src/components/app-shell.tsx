@@ -163,7 +163,7 @@ function SideNav() {
       className={`ml-4 hidden shrink-0 transition-[width] duration-200 motion-reduce:transition-none lg:block ${collapsed ? 'w-20' : 'w-64'}`}
     >
       <aside
-        className={`glass fixed top-4 bottom-4 left-4 z-20 flex flex-col gap-8 rounded-[2rem] py-8 transition-[width,padding] duration-200 motion-reduce:transition-none ${collapsed ? 'w-20 px-3' : 'w-64 px-5'}`}
+        className={`glass !fixed top-4 bottom-4 left-4 z-20 flex flex-col gap-8 rounded-[2rem] py-8 transition-[width,padding] duration-200 motion-reduce:transition-none ${collapsed ? 'w-20 px-3' : 'w-64 px-5'}`}
       >
         <div
           className={`flex h-10 items-center ${collapsed ? 'justify-center' : 'justify-between pl-3'}`}
