@@ -145,7 +145,11 @@ function History() {
               dayLevels={stats.dayLevels}
               goalHours={targetHours}
             />
-            <MonthCalendar dayLevels={stats.dayLevels} onShare={shareMonth} />
+            <MonthCalendar
+              dayLevels={stats.dayLevels}
+              hoursByDay={stats.hoursByDay}
+              onShare={shareMonth}
+            />
             <FastingHeatmap hoursByDay={stats.hoursByDay} dayLevels={stats.dayLevels} />
             <MonthComparison items={items} />
             <WeeklyCompletionChart items={items} />

@@ -2,13 +2,47 @@ import { Share2 } from 'lucide-react'
 import { useState } from 'react'
 import { useI18n } from '#/lib/preferences'
 import { type DayLevel, dayKey, lastDays, MIN_FAST_HOURS, startOfDay } from '#/lib/stats'
-import { capitalize, dateFormat } from '#/lib/time'
+import { capitalize, dateFormat, formatHours } from '#/lib/time'
 
 const NARROW_DAY = { weekday: 'narrow' } as const
 const LONG_DAY = { weekday: 'long', day: 'numeric', month: 'short' } as const
 const MONTH = { month: 'long', year: 'numeric' } as const
 // Any Monday; used to label a Monday-first week in the current locale.
 const A_MONDAY = new Date(2024, 0, 1)
+
+type TooltipAlign = 'start' | 'center' | 'end'
+
+const TOOLTIP_ALIGN: Record<TooltipAlign, string> = {
+  start: 'left-0',
+  center: 'left-1/2 -translate-x-1/2',
+  end: 'right-0',
+}
+
+/** Hover/focus tooltip for a day cell: date, hours fasted and level. */
+function DayTooltip({
+  date,
+  hours,
+  status,
+  align = 'center',
+}: {
+  date: string
+  hours: number
+  status?: string
+  align?: TooltipAlign
+}) {
+  return (
+    <span
+      role="tooltip"
+      className={`pointer-events-none invisible absolute bottom-full z-30 mb-2 flex flex-col items-start rounded-lg border border-border bg-popover px-3 py-2 text-left text-xs font-semibold whitespace-nowrap text-popover-foreground opacity-0 shadow-md transition-opacity duration-100 group-hover/day:visible group-hover/day:opacity-100 group-focus-visible/day:visible group-focus-visible/day:opacity-100 motion-reduce:transition-none ${TOOLTIP_ALIGN[align]}`}
+    >
+      <span className="font-bold">{date}</span>
+      <span className="text-muted-foreground">
+        {hours > 0 ? formatHours(hours * 3_600_000) : '—'}
+        {status ? ` · ${status}` : ''}
+      </span>
+    </span>
+  )
+}
 
 function formatH(hours: number) {
   return `${hours.toFixed(1).replace('.0', '')}h`
@@ -106,14 +140,17 @@ const LEVEL_CLASS: Record<DayLevel, string> = {
  */
 export function MonthCalendar({
   dayLevels,
+  hoursByDay,
   onShare,
 }: {
   dayLevels: Map<string, DayLevel>
+  hoursByDay: Map<string, number>
   /** Shares a summary of the month on screen. */
   onShare?: (month: Date) => Promise<void>
 }) {
   const { t, locale } = useI18n()
   const monthFmt = dateFormat(locale, MONTH)
+  const dayFmt = dateFormat(locale, LONG_DAY)
   const weekdayFmt = dateFormat(locale, NARROW_DAY)
   const weekdays = Array.from({ length: 7 }, (_, i) => {
     const d = new Date(A_MONDAY)
@@ -167,25 +204,33 @@ export function MonthCalendar({
           <span key={key} />
         ))}
         {dates.map((d) => {
-          const level = dayLevels.get(dayKey(d))
+          const key = dayKey(d)
+          const level = dayLevels.get(key)
+          const hours = hoursByDay.get(key) ?? 0
           const isToday = d.getTime() === today.getTime()
+          const future = d > today
+          const column = (leading + d.getDate() - 1) % 7
+          const status = level
+            ? level === 'goal'
+              ? t('calendar.legendGoal')
+              : t('calendar.legendMin', { h: MIN_FAST_HOURS })
+            : undefined
           return (
             <span
-              key={dayKey(d)}
-              className={`grid aspect-square place-items-center rounded-full text-sm font-bold tabular-nums ${
+              key={key}
+              tabIndex={future ? undefined : 0}
+              className={`group/day relative grid aspect-square place-items-center rounded-full text-sm font-bold tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                 level ? LEVEL_CLASS[level] : 'text-muted-foreground'
               } ${isToday && !level ? 'ring-2 ring-input' : ''}`}
             >
               {d.getDate()}
-              {level && (
-                <span className="sr-only">
-                  {' '}
-                  (
-                  {level === 'goal'
-                    ? t('calendar.legendGoal')
-                    : t('calendar.legendMin', { h: MIN_FAST_HOURS })}
-                  )
-                </span>
+              {!future && (
+                <DayTooltip
+                  date={capitalize(dayFmt.format(d))}
+                  hours={hours}
+                  status={status}
+                  align={column === 0 ? 'start' : column === 6 ? 'end' : 'center'}
+                />
               )}
             </span>
           )
@@ -258,6 +303,12 @@ export function FastingHeatmap({
   const { t, locale } = useI18n()
   const dayFmt = dateFormat(locale, LONG_DAY)
   const monthFmt = dateFormat(locale, { month: 'short' })
+  const weekdayFmt = dateFormat(locale, { weekday: 'short' })
+  const weekdays = Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(A_MONDAY)
+    d.setDate(d.getDate() + i)
+    return { key: i, text: capitalize(weekdayFmt.format(d)) }
+  })
   const today = startOfDay(new Date())
   const firstMonday = new Date(today)
   firstMonday.setDate(today.getDate() - ((today.getDay() + 6) % 7) - (HEATMAP_WEEKS - 1) * 7)
@@ -288,26 +339,43 @@ export function FastingHeatmap({
       <h2 className="font-display text-lg font-extrabold">{t('heatmap.title')}</h2>
       <p className="text-xs text-muted-foreground">{t('heatmap.desc')}</p>
       <div className="mt-3 flex gap-[3px]">
-        {weeks.map((days) => {
+        <div className="flex shrink-0 flex-col gap-[3px] pr-1 text-[9px] font-bold text-muted-foreground">
+          <span className="h-3" />
+          {weekdays.map((label, i) => (
+            <span key={label.key} className="flex flex-1 items-center leading-none">
+              {i % 2 === 0 ? label.text : ''}
+            </span>
+          ))}
+        </div>
+        {weeks.map((days, w) => {
           // Label a column when a month starts in it.
           const monthStart = days.find((d) => d.getDate() === 1)
           return (
-            <div key={dayKey(days[0])} className="flex flex-1 flex-col gap-[3px]">
-              <span className="h-3 overflow-visible text-[9px] font-bold whitespace-nowrap text-muted-foreground">
+            <div key={dayKey(days[0])} className="flex min-w-0 flex-1 flex-col gap-[3px]">
+              {/* Label overflows to the right without widening its column. */}
+              <span className="relative h-3 w-0 overflow-visible text-[9px] font-bold whitespace-nowrap text-muted-foreground">
                 {monthStart ? capitalize(monthFmt.format(monthStart)) : ''}
               </span>
               {days.map((date) => {
                 const future = date > today
                 const level = shade(date)
                 const hours = hoursByDay.get(dayKey(date)) ?? 0
+                const status = level === 'none' ? undefined : legend.find(([l]) => l === level)?.[1]
                 return (
                   <span
                     key={dayKey(date)}
-                    title={
-                      future ? undefined : `${capitalize(dayFmt.format(date))} · ${formatH(hours)}`
-                    }
-                    className={`aspect-square rounded-[3px] ${future ? '' : HEAT_CLASS[level]}`}
-                  />
+                    tabIndex={future ? undefined : 0}
+                    className={`group/day relative aspect-square rounded-[3px] hover:ring-1 hover:ring-foreground/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${future ? '' : HEAT_CLASS[level]}`}
+                  >
+                    {!future && (
+                      <DayTooltip
+                        date={capitalize(dayFmt.format(date))}
+                        hours={hours}
+                        status={status}
+                        align={w < 4 ? 'start' : w >= HEATMAP_WEEKS - 4 ? 'end' : 'center'}
+                      />
+                    )}
+                  </span>
                 )
               })}
             </div>
