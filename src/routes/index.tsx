@@ -232,7 +232,7 @@ function Home() {
         >
           {fast ? (
             <>
-              <span className="text-sm font-bold text-muted-foreground">
+              <span className={BOWL_LABEL}>
                 {progress >= 1 ? t('home.goalReached') : t('home.fastOf', { h: fast.targetHours })}
               </span>
               <span className={TIMER_CLASS}>{formatDuration(elapsed)}</span>
@@ -262,7 +262,7 @@ function Home() {
         <p aria-live="polite" className="sr-only">
           {fast && (progress >= 1 ? t('home.goalReached') : t(`zone.${zone.id}`))}
         </p>
-        <div className="flex w-full max-w-md flex-col items-center gap-4 lg:gap-6">
+        <div className="flex w-full max-w-md flex-col items-center gap-3 md:gap-4 lg:gap-6">
           {fast && <ZoneCard t={t} zone={zone} next={next} elapsed={elapsed} />}
           {lastEnded && <StreakStrip t={t} locale={locale} items={week} />}
           {notice && (
@@ -337,14 +337,21 @@ function HomeSkeleton() {
 }
 
 const HOME_LAYOUT =
-  'grid flex-1 content-center items-center justify-items-center gap-5 md:gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-12'
-const BOWL_SIZE = 'max-w-[20rem] sm:max-w-sm md:max-w-md lg:max-w-[34rem]'
+  'grid flex-1 content-center items-center justify-items-center gap-4 md:gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-12'
+/**
+ * On phones the bowl takes the height left by the safe areas and everything
+ * else (`--rest`), so the main button is never pushed under the tab bar. Short
+ * screens hide the streak strip and so need to reserve less.
+ */
+const BOWL_SIZE =
+  '[--rest:29rem] [@media(max-height:700px)]:[--rest:26rem] max-md:w-[clamp(13rem,calc(100dvh-env(safe-area-inset-top)-env(safe-area-inset-bottom)-var(--rest)),20rem)] md:max-w-md lg:max-w-[34rem]'
 const TIMER_CLASS =
-  'font-display text-[2.9rem] leading-none font-extrabold tracking-tight tabular-nums sm:text-6xl lg:text-7xl'
+  'font-display text-[15cqw] leading-none font-extrabold tracking-tight tabular-nums'
 
+const BOWL_LABEL = 'text-xs font-bold text-muted-foreground md:text-sm'
 /** Last line in the bowl, where it narrows. */
 const BOWL_NOTE =
-  'max-w-44 text-xs font-semibold text-balance text-muted-foreground tabular-nums sm:max-w-60 sm:text-sm'
+  'max-w-44 text-[clamp(0.625rem,4.6cqw,0.75rem)] font-semibold text-balance text-muted-foreground tabular-nums md:max-w-60 md:text-sm'
 
 const STRIP_CLASS = {
   goal: 'bg-goal text-goal-foreground',
@@ -362,7 +369,7 @@ function StreakStrip({ t, locale, items }: { t: Translate; locale: string; items
   return (
     <Link
       to="/history"
-      className="surface flex w-full justify-between px-4 py-3 no-underline sm:px-5 sm:py-4"
+      className="surface flex w-full justify-between [@media(max-height:700px)_and_(max-width:767px)]:hidden px-4 py-3 no-underline sm:px-5 sm:py-4"
       aria-label={t('home.recent')}
     >
       {days.map(({ date, level }) => (
@@ -415,7 +422,7 @@ function IdleStatus({
   const untilNext = eatingWindowHours * 3_600_000 - since
   return (
     <>
-      <span className="text-sm font-bold text-muted-foreground">{t('home.sinceLast')}</span>
+      <span className={BOWL_LABEL}>{t('home.sinceLast')}</span>
       <span className={TIMER_CLASS}>{formatDuration(since)}</span>
       {eatingWindowHours > 0 && (
         <span className={BOWL_NOTE}>

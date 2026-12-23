@@ -28,7 +28,9 @@ let sidebarCollapsed = false
 export function AppShell({ title, children }: { title?: string; children: ReactNode }) {
   const swipe = useTabSwipe()
   const enter = useTabEnterAnimation()
-  const bottomRoom = 'pb-[calc(7rem+env(safe-area-inset-bottom))] md:pb-10'
+  // Clears the floating tab bar: its height, its own bottom offset and a gap.
+  const bottomRoom =
+    'pb-[calc(5.25rem+max(0.75rem,calc(env(safe-area-inset-bottom)-0.5rem)))] md:pb-10'
   return (
     <div className="md:flex md:min-h-dvh" {...swipe}>
       <SideNav />

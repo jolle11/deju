@@ -37,7 +37,7 @@ export function Bowl({
 }) {
   const inside = food === 'inside'
   return (
-    <div className={cn('relative aspect-[400/388] w-full', className)}>
+    <div className={cn('@container relative aspect-[400/388] w-full', className)}>
       <svg
         viewBox="0 0 400 388"
         className="absolute inset-0 size-full overflow-visible"
