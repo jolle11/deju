@@ -12,7 +12,7 @@ export function LogoMark({ className }: { className?: string }) {
         fill="currentColor"
         d="M104 250H408a16 16 0 0 1 16 16a168 168 0 0 1-336 0a16 16 0 0 1 16-16Z"
       />
-      <circle cx="256" cy="146" r="66" fill="#ee4a2c" />
+      <circle cx="256" cy="146" r="66" fill="var(--ball)" />
     </svg>
   )
 }

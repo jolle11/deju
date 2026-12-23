@@ -91,7 +91,7 @@ export function Select<T extends string | number>({
             show()
           }
         }}
-        className={`flex w-full items-center gap-3 rounded-xl border border-input px-3 py-2.5 text-base font-bold transition-colors hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none ${open ? 'bg-muted/60' : ''}`}
+        className={`flex w-full items-center gap-3 rounded-2xl bg-muted px-4 py-3 text-base font-bold focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none`}
       >
         {leading ?? current.leading}
         <span className="flex-1 text-left">{current.label}</span>
@@ -109,7 +109,7 @@ export function Select<T extends string | number>({
           aria-label={label}
           aria-activedescendant={`${listId}-${active}`}
           onKeyDown={onListKey}
-          className="absolute inset-x-0 z-50 mt-1.5 max-h-72 origin-top animate-in overflow-y-auto rounded-xl border border-border bg-popover p-1 text-popover-foreground shadow-lg outline-none fade-in-0 zoom-in-95"
+          className="absolute inset-x-0 z-50 mt-1.5 max-h-72 origin-top animate-in overflow-y-auto rounded-2xl bg-popover p-1.5 ring-1 ring-border text-popover-foreground shadow-lg outline-none fade-in-0 zoom-in-95"
         >
           {options.map((option, i) => {
             const selected = option.value === value
@@ -124,7 +124,7 @@ export function Select<T extends string | number>({
                 aria-selected={selected}
                 onPointerEnter={() => setActive(i)}
                 onClick={() => pick(option)}
-                className={`flex cursor-pointer items-center gap-3 rounded-lg px-2.5 py-2 text-base ${i === active ? 'bg-muted' : ''} ${selected ? 'font-bold' : ''}`}
+                className={`flex cursor-pointer items-center gap-3 rounded-xl px-2.5 py-2 text-base ${i === active ? 'bg-muted' : ''} ${selected ? 'font-bold' : ''}`}
               >
                 {option.leading}
                 <span className="flex-1">{option.label}</span>

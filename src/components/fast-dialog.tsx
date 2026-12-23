@@ -93,7 +93,7 @@ export function FastDialog({
     }
   }
 
-  const field = 'rounded-xl border border-input bg-transparent px-3 py-2.5 text-base'
+  const field = 'rounded-2xl border border-input bg-muted px-4 py-2.5 text-base'
 
   return (
     <Dialog
@@ -155,7 +155,7 @@ export function FastDialog({
             type="button"
             onClick={onClose}
             disabled={busy}
-            className="flex-1 glass rounded-full px-4 py-3 font-bold disabled:opacity-50"
+            className="flex-1 btn-soft rounded-full px-4 py-3 font-bold disabled:opacity-50"
           >
             {t('common.cancel')}
           </button>

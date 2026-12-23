@@ -7,13 +7,13 @@ export type Zone = {
   color: string
 }
 
-/** Timer colour per zone (overridable by the theme via --zone-color). */
+/** Color per zone, warming up as the fast goes on. */
 const ZONE_COLORS: Record<ZoneId, string> = {
-  anabolic: '#94a3b8',
-  catabolic: '#60d7cf',
-  'fat-burning': '#f5a524',
-  ketosis: '#f2555a',
-  'deep-ketosis': '#b57cf6',
+  anabolic: '#9db5a8',
+  catabolic: '#ffc83a',
+  'fat-burning': '#ff8a3c',
+  ketosis: '#ff6a48',
+  'deep-ketosis': '#dd86b8',
 }
 
 /** Metabolic phases shown on the timer; start hours are shared with the worker. */
@@ -21,7 +21,7 @@ export const ZONES: Zone[] = (Object.keys(ZONE_START_HOURS) as ZoneId[])
   .map((id) => ({
     id,
     fromHours: ZONE_START_HOURS[id],
-    color: `var(--zone-color, ${ZONE_COLORS[id]})`,
+    color: ZONE_COLORS[id],
   }))
   .sort((a, b) => a.fromHours - b.fromHours)
 

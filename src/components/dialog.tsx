@@ -44,7 +44,7 @@ export function Dialog({
         event.stopPropagation()
         if (!busy) onClose()
       }}
-      className="m-auto mb-0 max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto glass rounded-t-[2rem] p-0 text-card-foreground backdrop:bg-black/30 backdrop:backdrop-blur-md sm:mb-auto sm:rounded-[2rem]"
+      className="m-auto mb-0 max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto surface !rounded-b-none p-0 backdrop:bg-black/50 sm:mb-auto sm:!rounded-b-[1.75rem]"
     >
       <div className="flex flex-col gap-4 px-6 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
         <h2 id={titleId} className="font-display text-2xl font-extrabold tracking-tight">

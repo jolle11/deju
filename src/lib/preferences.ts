@@ -153,10 +153,10 @@ function applyToDocument() {
   else root.style.removeProperty('--custom-accent')
   // Public pages carry their language in the URL; the root route sets it.
   if (!isPublicPath(location.pathname)) root.lang = resolveLocale(prefs.language)
-  // Tint the browser/OS chrome to match the background.
-  const color = getComputedStyle(root).getPropertyValue('--bg-base').trim()
+  // Tint the browser/OS chrome to match the field at the top of every screen.
+  const color = getComputedStyle(root).getPropertyValue('--field').trim()
   for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
-    meta.content = color || (dark ? '#0a1418' : '#e7f3ec')
+    meta.content = color || (dark ? '#1c4236' : '#ffc83a')
   }
 }
 

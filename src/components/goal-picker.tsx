@@ -44,7 +44,7 @@ export function GoalPicker({ value, onChange }: { value: number; onChange: (h: n
             onChange={(e) => setDraft(e.target.value)}
             onBlur={commit}
             onKeyDown={(e) => e.key === 'Enter' && commit()}
-            className="w-24 rounded-xl border border-input bg-transparent px-3 py-2 text-center text-base"
+            className="w-24 rounded-2xl border border-input bg-muted px-4 py-2 text-center text-base"
           />
           {t('settings.goal.hours')}
         </label>

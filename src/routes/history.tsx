@@ -21,6 +21,7 @@ import {
   summarizePeriod,
 } from '#/lib/stats'
 import { capitalize, dateFormat, formatDate, formatHours } from '#/lib/time'
+import { cn } from '#/lib/utils'
 
 export const Route = createFileRoute('/history')({
   beforeLoad: () => {
@@ -31,8 +32,8 @@ export const Route = createFileRoute('/history')({
 
 /** List marker: goal met, at least MIN_FAST_HOURS, or neither. */
 const DOT_CLASS = {
-  goal: 'bg-[var(--lagoon)]',
-  min: 'bg-[var(--lagoon)]/35 ring-1 ring-[var(--lagoon)]',
+  goal: 'bg-goal',
+  min: 'bg-min',
   none: 'bg-foreground/20',
 }
 
@@ -119,66 +120,80 @@ function History() {
           {bodyTracking === 'on' && <BodySection />}
         </div>
       ) : (
-        <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
-          <div className="flex flex-col gap-6">
-            <section className="flex flex-col gap-3">
-              <h2 className="font-display text-xl font-extrabold">{t('history.lastFast')}</h2>
-              <FastRow fast={items[0]} onClick={() => setEditing(items[0])} />
-            </section>
-            <dl className="grid grid-cols-3 gap-2 text-center">
-              <Stat label={t('history.streak')} value={t('history.days', { n: stats.streak })} />
-              <Stat
-                label={t('history.bestStreak')}
-                value={t('history.days', { n: stats.bestStreak })}
-              />
-              <Stat label={t('history.completed')} value={`${stats.completed}/${stats.total}`} />
-              <Stat label={t('history.average')} value={formatTileHours(stats.averageMs)} />
-              <Stat label={t('history.longest')} value={formatTileHours(stats.longestMs)} />
-              <Stat
-                label={t('history.total')}
-                value={`${Math.round(stats.totalMs / 3_600_000)}h`}
-              />
-            </dl>
-
-            <WeeklyChart
-              hoursByDay={stats.hoursByDay}
-              dayLevels={stats.dayLevels}
-              goalHours={targetHours}
+        <>
+          <dl className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
+            <Stat
+              className="on-bowl"
+              label={t('history.streak')}
+              value={t('history.days', { n: stats.streak })}
             />
-            <MonthCalendar
-              dayLevels={stats.dayLevels}
-              hoursByDay={stats.hoursByDay}
-              onShare={shareMonth}
+            <Stat
+              label={t('history.bestStreak')}
+              value={t('history.days', { n: stats.bestStreak })}
             />
-            <FastingHeatmap hoursByDay={stats.hoursByDay} dayLevels={stats.dayLevels} />
-            <MonthComparison items={items} />
-            <WeeklyCompletionChart items={items} />
-            <Badges stats={stats} />
-            {bodyTracking === 'on' && <BodySection />}
-          </div>
+            <Stat label={t('history.completed')} value={`${stats.completed}/${stats.total}`} />
+            <Stat label={t('history.average')} value={formatTileHours(stats.averageMs)} />
+            <Stat label={t('history.longest')} value={formatTileHours(stats.longestMs)} />
+            <Stat label={t('history.total')} value={`${Math.round(stats.totalMs / 3_600_000)}h`} />
+          </dl>
 
-          <section className="flex flex-col gap-3">
-            <h2 className="font-display text-xl font-extrabold">{t('history.fasts')}</h2>
-            <ul className="flex flex-col gap-2">
-              {items.slice(0, visible).map((f) => {
-                return (
+          <div className="grid gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] xl:items-start">
+            <div className="grid min-w-0 gap-4 md:grid-cols-2 md:items-start lg:gap-6">
+              {/* The full list sits below the charts, so keep the last one at hand. */}
+              <section className="flex flex-col gap-3 md:col-span-2 xl:hidden">
+                <h2 className="font-display text-2xl font-extrabold">{t('history.lastFast')}</h2>
+                <FastRow fast={items[0]} onClick={() => setEditing(items[0])} />
+              </section>
+              <div className="flex min-w-0 flex-col gap-4 lg:gap-6">
+                <MonthCalendar
+                  dayLevels={stats.dayLevels}
+                  hoursByDay={stats.hoursByDay}
+                  onShare={shareMonth}
+                />
+                <WeeklyCompletionChart items={items} />
+              </div>
+              <div className="flex min-w-0 flex-col gap-4 lg:gap-6">
+                <WeeklyChart
+                  hoursByDay={stats.hoursByDay}
+                  dayLevels={stats.dayLevels}
+                  goalHours={targetHours}
+                />
+                <Badges stats={stats} />
+              </div>
+              <div className="min-w-0 md:col-span-2">
+                <MonthComparison items={items} />
+              </div>
+              <div className="min-w-0 md:col-span-2">
+                <FastingHeatmap hoursByDay={stats.hoursByDay} dayLevels={stats.dayLevels} />
+              </div>
+              {bodyTracking === 'on' && (
+                <div className="min-w-0 md:col-span-2">
+                  <BodySection />
+                </div>
+              )}
+            </div>
+
+            <section className="flex min-w-0 flex-col gap-3">
+              <h2 className="font-display text-2xl font-extrabold">{t('history.fasts')}</h2>
+              <ul className="grid gap-2 md:grid-cols-2 xl:grid-cols-1">
+                {items.slice(0, visible).map((f) => (
                   <li key={f.id}>
                     <FastRow fast={f} onClick={() => setEditing(f)} />
                   </li>
-                )
-              })}
-            </ul>
-            {items.length > visible && (
-              <button
-                type="button"
-                onClick={() => setVisible((v) => v + PAGE_SIZE)}
-                className="self-center glass rounded-full px-4 py-2 text-sm font-bold"
-              >
-                {t('history.showMore', { n: items.length - visible })}
-              </button>
-            )}
-          </section>
-        </div>
+                ))}
+              </ul>
+              {items.length > visible && (
+                <button
+                  type="button"
+                  onClick={() => setVisible((v) => v + PAGE_SIZE)}
+                  className="btn-soft self-center rounded-full px-5 py-3 text-sm font-bold"
+                >
+                  {t('history.showMore', { n: items.length - visible })}
+                </button>
+              )}
+            </section>
+          </div>
+        </>
       )}
 
       {editing && (
@@ -198,17 +213,17 @@ function HistorySkeleton() {
   return (
     <Delayed>
       <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
           {Array.from({ length: 6 }, (_, i) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: static placeholders
-            <Skeleton key={i} className="h-[4.75rem] rounded-2xl" />
+            <Skeleton key={i} className="h-24 rounded-[1.75rem]" />
           ))}
         </div>
         <div className="flex flex-col gap-2">
           <Skeleton className="mb-1 h-7 w-28" />
           {Array.from({ length: 5 }, (_, i) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: static placeholders
-            <Skeleton key={i} className="h-[4.25rem] rounded-2xl" />
+            <Skeleton key={i} className="h-[4.25rem] rounded-[1.75rem]" />
           ))}
         </div>
       </div>
@@ -216,11 +231,11 @@ function HistorySkeleton() {
   )
 }
 
-function Stat({ label, value }: { label: string; value: string }) {
+function Stat({ label, value, className }: { label: string; value: string; className?: string }) {
   return (
-    <div className="flex flex-col-reverse glass-card rounded-3xl px-2 py-3">
-      <dt className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{label}</dt>
-      <dd className="font-display text-2xl font-extrabold tabular-nums">{value}</dd>
+    <div className={cn('surface flex flex-col-reverse justify-end gap-1 p-4 lg:p-5', className)}>
+      <dt className="text-sm font-semibold text-muted-foreground">{label}</dt>
+      <dd className="font-display text-3xl leading-none font-extrabold tabular-nums">{value}</dd>
     </div>
   )
 }
@@ -236,9 +251,9 @@ function FastRow({ fast, onClick }: { fast: Fast; onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="flex w-full items-center gap-4 glass-card rounded-3xl px-4 py-3 text-left transition-colors hover:bg-muted/40"
+      className="flex w-full items-center gap-4 surface px-4 py-3 text-left hover:bg-muted"
     >
-      <span className={`size-3 shrink-0 rounded-full ${DOT_CLASS[level ?? 'none']}`}>
+      <span className={`size-4 shrink-0 rounded-full ${DOT_CLASS[level ?? 'none']}`}>
         <span className="sr-only">
           {level === 'goal'
             ? t('history.goalMet')

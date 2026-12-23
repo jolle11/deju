@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { StartCta, usePublicLang } from '#/components/public-cta'
+import { PublicPage } from '#/components/public-page'
 import { translator } from '#/lib/preferences'
 import { asLocale } from '#/lib/public-lang'
 import { breadcrumbLd, seoHead } from '#/lib/seo'
@@ -32,30 +33,25 @@ function Stages() {
   const t = translator(lang)
   const copy = SEO_COPY[lang].stages
   return (
-    <article className="flex flex-col gap-8 lg:max-w-3xl">
-      <header className="flex flex-col gap-4">
-        <h1 className="font-display text-4xl font-extrabold tracking-tight lg:text-6xl">
-          {copy.h1}
-        </h1>
-        <p className="text-lg text-muted-foreground">{copy.intro}</p>
-      </header>
+    <PublicPage title={copy.h1} intro={copy.intro}>
       <ol className="flex flex-col gap-4">
         {ZONES.map((z) => (
-          <li
-            key={z.id}
-            className="flex flex-col gap-2 glass-card rounded-3xl border-l-4 p-5"
-            style={{ borderLeftColor: z.color }}
-          >
-            <span className="text-sm font-bold" style={{ color: z.color }}>
+          <li key={z.id} className="surface grid overflow-hidden md:grid-cols-[15rem_1fr]">
+            <span
+              className="flex items-end p-6 font-display text-3xl leading-none font-extrabold text-[#17352c]"
+              style={{ backgroundColor: z.color }}
+            >
               {copy.fromHours(z.fromHours)}
             </span>
-            <h2 className="font-display text-2xl font-extrabold">{t(`zone.${z.id}`)}</h2>
-            <p className="font-bold">{t(`zone.${z.id}.desc`)}</p>
-            <p className="text-muted-foreground">{copy.details[z.id]}</p>
+            <div className="flex flex-col gap-2 p-6">
+              <h2 className="font-display text-3xl font-extrabold">{t(`zone.${z.id}`)}</h2>
+              <p className="text-lg font-bold">{t(`zone.${z.id}.desc`)}</p>
+              <p className="max-w-3xl text-muted-foreground">{copy.details[z.id]}</p>
+            </div>
           </li>
         ))}
       </ol>
       <StartCta label={copy.cta} className="self-start" />
-    </article>
+    </PublicPage>
   )
 }

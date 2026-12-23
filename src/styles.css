@@ -7,32 +7,28 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * Flat color fields taken from the logo:
+ *   --field  the big background (yellow) behind the timer and page headers
+ *   --bowl   the bowl, the navigation and the main buttons (green)
+ *   --ball   the food waiting above the bowl (red)
+ * The default palette is the brand; the other accents derive the same roles.
+ */
 :root {
   color-scheme: light;
   --lagoon: #4fb8b2;
   --lagoon-deep: #26777f;
-  --lagoon-foreground: #000000;
-  --inset-glint: rgba(255, 255, 255, 0.82);
-  --primary: var(--lagoon-deep);
-  --primary-foreground: #ffffff;
-  --muted: color-mix(in oklab, var(--lagoon-deep) 8%, #ffffff);
-  --ring: var(--lagoon-deep);
-  --destructive: #b91c1c;
+  --destructive: #cf3617;
   --destructive-foreground: #ffffff;
-  --chart-1: var(--lagoon-deep);
-  --chart-2: var(--lagoon);
-  --chart-3: var(--sea-ink-soft);
-  --chart-4: var(--palm);
-  --chart-5: var(--sea-ink);
-  --radius: 0.625rem;
+  --radius: 0.875rem;
 }
 
 .dark {
   color-scheme: dark;
   --lagoon: #60d7cf;
   --lagoon-deep: #8de5db;
-  --primary-foreground: #101010;
-  --muted: color-mix(in oklab, var(--lagoon-deep) 10%, #141414);
+  --destructive: #ff7a5c;
+  --destructive-foreground: #2a0d06;
 }
 
 /* Accent variations. Light values are darker for contrast on light surfaces. */
@@ -79,45 +75,94 @@
 }
 }
 
-/* Surfaces and decorative colors follow the selected accent. */
+/* Roles for the user-picked accents. */
 :root {
-  --sea-ink: color-mix(in oklab, var(--lagoon-deep) 15%, #171717);
-  --sea-ink-soft: color-mix(in oklab, var(--lagoon-deep) 12%, #525252);
-  --palm: var(--lagoon-deep);
-  --kicker: var(--sea-ink-soft);
-  --bg-base: color-mix(in oklab, var(--lagoon-deep) 4%, #fafafa);
-  --sand: color-mix(in oklab, var(--lagoon-deep) 7%, #fafafa);
-  --foam: var(--bg-base);
-  --surface: color-mix(in oklab, var(--lagoon-deep) 3%, #ffffff);
-  --surface-strong: var(--surface);
-  --line: color-mix(in oklab, var(--lagoon-deep) 12%, #d4d4d4);
-  --header-bg: var(--surface);
-  --chip-bg: var(--muted);
-  --chip-line: var(--line);
-  --link-bg-hover: var(--muted);
-  --hero-a: color-mix(in oklab, var(--lagoon) 12%, transparent);
-  --hero-b: color-mix(in oklab, var(--lagoon-deep) 7%, transparent);
+  --field: color-mix(in oklab, var(--lagoon) 52%, #ffffff);
+  --on-field: color-mix(in oklab, var(--lagoon-deep) 22%, #0c0f0e);
+  --bowl: color-mix(in oklab, var(--lagoon-deep) 42%, #0c0f0e);
+  --on-bowl: color-mix(in oklab, var(--lagoon) 26%, #ffffff);
+  --ball: #ee4a2c;
+  --sea-ink: color-mix(in oklab, var(--lagoon-deep) 22%, #0c0f0e);
+  --sea-ink-soft: color-mix(in oklab, var(--lagoon-deep) 20%, #565b59);
+  --bg-base: color-mix(in oklab, var(--lagoon) 9%, #ffffff);
+  --surface: #ffffff;
+  --line: color-mix(in oklab, var(--lagoon-deep) 18%, #dcdcdc);
+  --muted: color-mix(in oklab, var(--lagoon) 16%, #ffffff);
+  --primary: var(--bowl);
+  --primary-foreground: var(--on-bowl);
+  --level-goal: var(--lagoon-deep);
+  --on-level-goal: #ffffff;
+  --level-min: color-mix(in oklab, var(--lagoon) 45%, #ffffff);
+  --on-level-min: var(--sea-ink);
 }
 
 :root.dark {
+  --field: color-mix(in oklab, var(--lagoon-deep) 20%, #141716);
+  --on-field: color-mix(in oklab, var(--lagoon-deep) 12%, #f7f7f7);
+  --bowl: color-mix(in oklab, var(--lagoon-deep) 7%, #0a0c0b);
+  --on-bowl: var(--lagoon);
   --sea-ink: color-mix(in oklab, var(--lagoon-deep) 8%, #f5f5f5);
-  --sea-ink-soft: color-mix(in oklab, var(--lagoon-deep) 10%, #b3b3b3);
-  --bg-base: color-mix(in oklab, var(--lagoon-deep) 3%, #0a0a0a);
-  --sand: color-mix(in oklab, var(--lagoon-deep) 5%, #141414);
-  --surface: color-mix(in oklab, var(--lagoon-deep) 4%, #1c1c1c);
-  --line: color-mix(in oklab, var(--lagoon-deep) 12%, #404040);
-  --inset-glint: rgba(255, 255, 255, 0.06);
-  --hero-a: color-mix(in oklab, var(--lagoon) 8%, transparent);
-  --hero-b: color-mix(in oklab, var(--lagoon-deep) 4%, transparent);
+  --sea-ink-soft: color-mix(in oklab, var(--lagoon-deep) 12%, #b3b3b3);
+  --bg-base: color-mix(in oklab, var(--lagoon-deep) 6%, #0f1110);
+  --surface: color-mix(in oklab, var(--lagoon-deep) 11%, #171918);
+  --line: color-mix(in oklab, var(--lagoon-deep) 16%, #3b3f3d);
+  --muted: color-mix(in oklab, var(--lagoon-deep) 18%, #1c1f1e);
+  --primary: var(--lagoon);
+  --primary-foreground: #101010;
+  --level-goal: var(--lagoon);
+  --on-level-goal: #101010;
+  --level-min: color-mix(in oklab, var(--lagoon) 38%, #171918);
+  --on-level-min: #ffffff;
+}
+
+/* The brand palette. */
+:root[data-theme='default'] {
+  --lagoon: #17352c;
+  --lagoon-deep: #17352c;
+  --field: #ffc83a;
+  --on-field: #17352c;
+  --bowl: #17352c;
+  --on-bowl: #ffc83a;
+  --sea-ink: #17352c;
+  --sea-ink-soft: #51665d;
+  --bg-base: #fff6dd;
+  --surface: #ffffff;
+  --line: #e6dbba;
+  --muted: #fdeec4;
+  --level-goal: #17352c;
+  --on-level-goal: #ffc83a;
+  --level-min: #ffc83a;
+  --on-level-min: #17352c;
+}
+
+:root.dark[data-theme='default'] {
+  --lagoon: #ffc83a;
+  --lagoon-deep: #ffd466;
+  --field: #1c4236;
+  --on-field: #fff3d0;
+  --bowl: #0b1a15;
+  --on-bowl: #ffc83a;
+  --sea-ink: #fff3d0;
+  --sea-ink-soft: #abc0b5;
+  --bg-base: #10261f;
+  --surface: #193a30;
+  --line: #37594d;
+  --muted: #24493d;
+  --primary-foreground: #17352c;
+  --level-goal: #ffc83a;
+  --on-level-goal: #17352c;
+  --level-min: #7d7434;
+  --on-level-min: #fff3d0;
 }
 
 /* Shared tokens keep native controls, menus, dialogs and navigation in sync. */
 :root {
   --background: var(--bg-base);
   --foreground: var(--sea-ink);
-  --card: var(--surface-strong);
+  --card: var(--surface);
   --card-foreground: var(--sea-ink);
-  --popover: var(--surface-strong);
+  --surface-muted: color-mix(in oklab, var(--field) 24%, var(--surface));
+  --popover: var(--surface);
   --popover-foreground: var(--sea-ink);
   --secondary: var(--muted);
   --secondary-foreground: var(--sea-ink);
@@ -126,75 +171,11 @@
   --accent-foreground: var(--sea-ink);
   --border: var(--line);
   --input: var(--line);
-  --sidebar: var(--surface);
-  --sidebar-foreground: var(--sea-ink);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: var(--muted);
-  --sidebar-accent-foreground: var(--sea-ink);
-  --sidebar-border: var(--line);
-  --sidebar-ring: var(--ring);
+  --ring: var(--lagoon-deep);
 }
 
-/* Default palette supports both light and dark appearance modes. */
-:root[data-theme='default'] {
-  --sea-ink: #171717;
-  --sea-ink-soft: #525252;
-  --lagoon: #404040;
-  --lagoon-foreground: #ffffff;
-  --lagoon-deep: #262626;
-  --sand: #f5f5f5;
-  --foam: #fafafa;
-  --surface: #fafafa;
-  --surface-strong: #ffffff;
-  --line: #d4d4d4;
-  --inset-glint: rgba(255, 255, 255, 0.82);
-  --bg-base: #ffffff;
-  --header-bg: rgba(255, 255, 255, 0.9);
-  --chip-bg: #f5f5f5;
-  --link-bg-hover: #e5e5e5;
-  --primary: #171717;
-  --primary-foreground: #ffffff;
-  --muted: #f5f5f5;
-  --muted-foreground: #525252;
-  --ring: #737373;
-}
-
-:root.dark[data-theme='default'] {
-  --sea-ink: #f5f5f5;
-  --sea-ink-soft: #b3b3b3;
-  --lagoon: #d4d4d4;
-  --lagoon-foreground: #171717;
-  --lagoon-deep: #e5e5e5;
-  --sand: #171717;
-  --foam: #141414;
-  --surface: #171717;
-  --surface-strong: #1c1c1c;
-  --line: #404040;
-  --inset-glint: rgba(255, 255, 255, 0.06);
-  --bg-base: #0a0a0a;
-  --header-bg: rgba(10, 10, 10, 0.9);
-  --chip-bg: #262626;
-  --link-bg-hover: #303030;
-  --primary: #f5f5f5;
-  --primary-foreground: #171717;
-  --muted: #262626;
-  --muted-foreground: #a3a3a3;
-  --ring: #737373;
-}
-
-:root[data-theme='default'] {
-  --zone-color: var(--lagoon);
-  --palm: var(--sea-ink-soft);
-  --kicker: var(--sea-ink-soft);
-  --chip-line: var(--line);
-  --hero-a: transparent;
-  --hero-b: transparent;
-  --chart-1: var(--sea-ink);
-  --chart-2: var(--sea-ink-soft);
-  --chart-3: #737373;
-  --chart-4: #a3a3a3;
-  --chart-5: #d4d4d4;
+:root.dark {
+  --surface-muted: color-mix(in oklab, var(--sea-ink) 11%, var(--surface));
 }
 
 @theme inline {
@@ -219,205 +200,60 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+  --color-field: var(--field);
+  --color-bowl: var(--bowl);
+  --color-bowl-foreground: var(--on-bowl);
+  --color-goal: var(--level-goal);
+  --color-goal-foreground: var(--on-level-goal);
+  --color-min: var(--level-min);
+  --color-min-foreground: var(--on-level-min);
 }
 
-html,
-body,
-#app {
+html {
   min-height: 100%;
+  background: var(--bg-base);
 }
 
 body {
   margin: 0;
-  color: var(--sea-ink);
+  min-height: 100%;
   font-family: var(--font-sans);
   font-weight: 500;
-  background-color: var(--bg-base);
-  background:
-    radial-gradient(1100px 620px at -8% -10%, var(--hero-a), transparent 58%),
-    radial-gradient(1050px 620px at 112% -12%, var(--hero-b), transparent 62%),
-    radial-gradient(720px 380px at 50% 115%, var(--hero-b), transparent 68%),
-    linear-gradient(180deg, var(--sand) 0%, var(--foam) 44%, var(--bg-base) 100%);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  opacity: 0.28;
-  background:
-    radial-gradient(circle at 20% 15%, var(--inset-glint), transparent 34%),
-    radial-gradient(circle at 78% 26%, var(--hero-a), transparent 42%),
-    radial-gradient(circle at 42% 82%, var(--hero-b), transparent 36%);
-}
-
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  opacity: 0.14;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-  background-size: 28px 28px;
-  mask-image: radial-gradient(circle at 50% 30%, black, transparent 78%);
-}
-
 code {
   font-size: 0.9em;
-  border: 1px solid var(--line);
   background: var(--muted);
   border-radius: 7px;
   padding: 2px 7px;
 }
 
 pre code {
-  border: 0;
   background: transparent;
   padding: 0;
-  border-radius: 0;
   font-size: inherit;
-  color: inherit;
-}
-
-.prose pre {
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--muted);
-  color: var(--sea-ink);
-}
-
-.page-wrap {
-  width: min(1080px, calc(100% - 2rem));
-  margin-inline: auto;
-}
-
-.display-title {
-  font-family: var(--font-display);
-}
-
-.island-shell {
-  border: 1px solid var(--line);
-  background: linear-gradient(165deg, var(--surface-strong), var(--surface));
-  box-shadow:
-    0 1px 0 var(--inset-glint) inset,
-    0 22px 44px rgba(0, 0, 0, 0.08),
-    0 6px 18px rgba(0, 0, 0, 0.08);
-  backdrop-filter: blur(4px);
-}
-
-.feature-card {
-  background: linear-gradient(165deg, var(--surface-strong), var(--surface));
-  box-shadow:
-    0 1px 0 var(--inset-glint) inset,
-    0 18px 34px rgba(0, 0, 0, 0.08),
-    0 4px 14px rgba(0, 0, 0, 0.08);
-}
-
-.feature-card:hover {
-  transform: translateY(-2px);
-  border-color: color-mix(in oklab, var(--lagoon-deep) 35%, var(--line));
 }
 
 button,
-.island-shell,
 a {
   transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease,
     transform 180ms ease;
 }
 
-.island-kicker {
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  font-weight: 700;
-  font-size: 0.69rem;
-  color: var(--kicker);
-}
-
-.nav-link {
-  position: relative;
-  text-decoration: none;
-  color: var(--sea-ink-soft);
-}
-
-.nav-link::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: -8px;
-  width: 100%;
-  height: 2px;
-  transform: scaleX(0);
-  transform-origin: left;
-  background: linear-gradient(90deg, var(--lagoon), var(--lagoon-deep));
-  transition: transform 170ms ease;
-}
-
-.nav-link:hover,
-.nav-link.is-active {
-  color: var(--sea-ink);
-}
-
-.nav-link:hover::after,
-.nav-link.is-active::after {
-  transform: scaleX(1);
-}
-
-.rise-in {
-  animation: rise-in 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-@keyframes rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.site-footer {
-  border-top: 1px solid var(--line);
-  background: color-mix(in oklab, var(--header-bg) 84%, transparent 16%);
-}
-
 @layer base {
   /* Component utilities must be able to override the default link colors. */
   a {
-    color: var(--lagoon-deep);
+    color: inherit;
     text-decoration-color: currentColor;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 2px;
-  }
-
-  a:hover {
-    color: var(--sea-ink);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
   }
 
   * {
@@ -427,162 +263,83 @@ a {
     background-color: var(--background);
     color: var(--foreground);
   }
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
 }
 
-/* Remove decorative color and gradients from the default palette. */
-:root[data-theme='default'] {
-  body {
-    background: var(--bg-base);
-  }
-
-  body::before,
-  body::after {
-    display: none;
-  }
-
-  .island-shell,
-  .feature-card {
-    background: var(--surface-strong);
-    box-shadow: 0 1px 0 var(--inset-glint) inset, 0 8px 24px rgba(0, 0, 0, 0.06);
-  }
-
-  .nav-link::after {
-    background: var(--lagoon);
-  }
-
-  .prose pre {
-    background: var(--muted);
+/*
+ * Color fields. Each one re-points the text tokens, so the same utilities
+ * (text-muted-foreground, bg-muted…) stay legible on any of them.
+ */
+@layer components {
+  .surface,
+  .bg-popover {
+    --foreground: var(--sea-ink);
+    --muted-foreground: var(--sea-ink-soft);
+    --muted: var(--surface-muted);
+    --input: var(--line);
+    --ring: var(--lagoon-deep);
     color: var(--sea-ink);
   }
+
+  .surface {
+    background-color: var(--surface);
+    border-radius: 1.75rem;
+  }
+
+  .on-field {
+    --foreground: var(--on-field);
+    --muted-foreground: color-mix(in oklab, var(--on-field) 86%, var(--field));
+    --muted: color-mix(in oklab, var(--on-field) 12%, var(--field));
+    --input: color-mix(in oklab, var(--on-field) 30%, var(--field));
+    --ring: var(--on-field);
+    background-color: var(--field);
+    color: var(--on-field);
+  }
+
+  .on-bowl {
+    --foreground: var(--on-bowl);
+    --muted-foreground: color-mix(in oklab, var(--on-bowl) 78%, var(--bowl));
+    --muted: color-mix(in oklab, var(--on-bowl) 16%, var(--bowl));
+    --input: color-mix(in oklab, var(--on-bowl) 30%, var(--bowl));
+    --ring: var(--on-bowl);
+    background-color: var(--bowl);
+    color: var(--on-bowl);
+  }
+
+  /* Secondary buttons: a tint of whatever they sit on. */
+  .btn-soft {
+    background-color: color-mix(in oklab, var(--foreground) 10%, transparent);
+    color: var(--foreground);
+  }
+  .surface .btn-soft {
+    background-color: var(--muted);
+  }
+  .btn-soft:hover,
+  .surface .btn-soft:hover {
+    background-color: color-mix(in oklab, var(--foreground) 18%, transparent);
+  }
 }
 
-/* ---------- Liquid glass ---------- */
-:root {
-  --glass-tint: rgba(255, 255, 255, 0.52);
-  --glass-tint-strong: rgba(255, 255, 255, 0.72);
-  --glass-edge: rgba(255, 255, 255, 0.9);
-  --glass-edge-dim: rgba(255, 255, 255, 0.25);
-  --glass-shade: rgba(20, 30, 40, 0.08);
-  --glass-blob-a: color-mix(in oklab, var(--lagoon) 38%, transparent);
-  --glass-blob-b: color-mix(in oklab, #8fb8ff 40%, transparent);
-  --glass-blob-c: color-mix(in oklab, #ffb3d1 34%, transparent);
+/* The food drops into the bowl when the goal is reached. */
+@keyframes bowl-drop {
+  0% {
+    transform: translateY(-70px);
+  }
+  60% {
+    transform: translateY(10px);
+  }
+  100% {
+    transform: translateY(0);
+  }
 }
-:root.dark {
-  --glass-tint: rgba(255, 255, 255, 0.06);
-  --glass-tint-strong: rgba(40, 40, 46, 0.6);
-  --glass-edge: rgba(255, 255, 255, 0.28);
-  --glass-edge-dim: rgba(255, 255, 255, 0.04);
-  --glass-shade: rgba(0, 0, 0, 0.35);
-  --glass-blob-a: color-mix(in oklab, var(--lagoon) 30%, transparent);
-  --glass-blob-b: color-mix(in oklab, #4f6bff 28%, transparent);
-  --glass-blob-c: color-mix(in oklab, #c4458a 22%, transparent);
+.bowl-drop {
+  animation: bowl-drop 700ms cubic-bezier(0.3, 0.9, 0.4, 1) both;
 }
-:root[data-theme='default'] {
-  --glass-blob-a: rgba(160, 196, 255, 0.45);
-  --glass-blob-b: rgba(255, 196, 222, 0.4);
-  --glass-blob-c: rgba(180, 240, 220, 0.4);
-}
-:root.dark[data-theme='default'] {
-  --glass-blob-a: rgba(70, 100, 200, 0.28);
-  --glass-blob-b: rgba(180, 70, 140, 0.2);
-  --glass-blob-c: rgba(40, 160, 140, 0.18);
-}
-
-/* Ambient color field the glass refracts. Painted on a fixed layer (iOS
-   ignores background-attachment: fixed and would leave the safe-area strip
-   below the body unpainted), oversized so it also covers overscroll. */
-html body,
-:root[data-theme='default'] body {
-  background: transparent;
-}
-html {
-  background: var(--bg-base);
-}
-html body::after {
-  display: none;
-}
-html body::before,
-:root[data-theme='default'] body::before {
-  display: block;
-  content: '';
-  position: fixed;
-  inset: -25vh -10vw;
-  z-index: -1;
-  opacity: 1;
-  pointer-events: none;
-  background:
-    radial-gradient(40vmax 40vmax at 12% 25%, var(--glass-blob-a), transparent 70%),
-    radial-gradient(38vmax 38vmax at 94% 40%, var(--glass-blob-b), transparent 70%),
-    radial-gradient(44vmax 44vmax at 32% 85%, var(--glass-blob-c), transparent 70%);
-}
-
-.glass,
-.glass-card {
-  position: relative;
-  isolation: isolate;
-  background:
-    linear-gradient(160deg, var(--glass-tint-strong), var(--glass-tint) 55%);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  backdrop-filter: blur(22px) saturate(180%);
-  border: 1px solid transparent;
-  box-shadow:
-    inset 0 1px 0 var(--glass-edge),
-    inset 0 -1px 0 var(--glass-edge-dim),
-    0 10px 30px -8px var(--glass-shade),
-    0 2px 6px var(--glass-shade);
-}
-/* Specular rim: bright top-left edge fading out, like light on curved glass. */
-.glass::before,
-.glass-card::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(
-    135deg,
-    var(--glass-edge),
-    var(--glass-edge-dim) 40%,
-    var(--glass-edge-dim) 60%,
-    var(--glass-edge)
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-  z-index: -1;
-}
-/* Each glass card is its own stacking context (isolation + backdrop-filter),
-   so a popover inside one would paint under the following cards. Lift the
-   card that holds an open dropdown above its siblings. */
-.glass:has([aria-expanded='true']),
-.glass-card:has([aria-expanded='true']) {
-  z-index: 30;
-}
-.glass-card:is(a, button):hover {
-  background: linear-gradient(160deg, var(--glass-tint-strong), var(--glass-tint-strong));
-}
-
-@utility glass-pill-active {
-  background: color-mix(in oklab, var(--lagoon) 18%, var(--glass-tint-strong));
-  box-shadow:
-    inset 0 1px 0 var(--glass-edge),
-    0 2px 8px var(--glass-shade);
-}
-
-/* Glossy primary capsules: a liquid highlight on top of the solid accent. */
-.rounded-full.bg-primary,
-.rounded-full.bg-destructive {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    inset 0 -2px 6px rgba(0, 0, 0, 0.18),
-    0 8px 22px -6px color-mix(in oklab, var(--primary) 55%, transparent);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.18), transparent 55%);
-}
-
-/* Floating bars sit over scrolling content: denser glass keeps labels legible. */
-nav > ul.glass {
-  background: color-mix(in oklab, var(--bg-base) 62%, transparent);
-  -webkit-backdrop-filter: blur(28px) saturate(200%);
-  backdrop-filter: blur(28px) saturate(200%);
+@media (prefers-reduced-motion: reduce) {
+  .bowl-drop {
+    animation: none;
+  }
 }

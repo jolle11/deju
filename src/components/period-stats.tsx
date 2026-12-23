@@ -28,15 +28,13 @@ export function MonthComparison({ items }: { items: Fast[] }) {
   ]
 
   return (
-    <section className="glass-card rounded-3xl p-4">
-      <h2 className="font-display text-lg font-extrabold">{t('periods.title')}</h2>
-      <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4">
+    <section className="surface p-5">
+      <h2 className="font-display text-xl font-extrabold">{t('periods.title')}</h2>
+      <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 md:grid-cols-4">
         {tiles.map(({ label, value }) => (
           <div key={label} className="flex flex-col">
-            <dt className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-              {t(label)}
-            </dt>
-            <dd className="font-display text-2xl font-extrabold tabular-nums">{value(current)}</dd>
+            <dt className="text-xs font-bold text-muted-foreground">{t(label)}</dt>
+            <dd className="font-display text-3xl font-extrabold tabular-nums">{value(current)}</dd>
             <dd className="whitespace-nowrap text-xs font-semibold text-muted-foreground tabular-nums">
               {t('periods.prev', { v: value(previous) })}
             </dd>
@@ -66,14 +64,14 @@ function BarChart({ title, bars }: { title: string; bars: Bar[] }) {
   const active = bars[hover ?? bars.length - 1]
 
   return (
-    <figure className="glass-card rounded-3xl p-4">
+    <figure className="surface p-5">
       <figcaption className="flex flex-col gap-0.5">
-        <span className="font-display text-lg font-extrabold">{title}</span>
+        <span className="font-display text-xl font-extrabold">{title}</span>
         <span className="text-sm font-semibold text-muted-foreground tabular-nums">
           {active.detail}
         </span>
       </figcaption>
-      <div className="mt-4 flex h-28 items-end gap-[2px] border-b border-input">
+      <div className="mt-4 flex h-28 items-end gap-[2px]">
         {bars.map((bar, i) => (
           <button
             key={bar.key}
@@ -86,11 +84,11 @@ function BarChart({ title, bars }: { title: string; bars: Bar[] }) {
             className="flex h-full flex-1 items-end justify-center"
           >
             <span
-              className="w-3/5 rounded-t-[4px] transition-opacity"
+              className="w-1/2 max-w-7 rounded-full transition-opacity"
               style={{
                 height: `${bar.ratio * 100}%`,
-                minHeight: bar.ratio > 0 ? 4 : 0,
-                backgroundColor: 'var(--lagoon)',
+                minHeight: bar.ratio > 0 ? 8 : 0,
+                backgroundColor: 'var(--level-goal)',
                 opacity: hover === null || hover === i ? 1 : 0.45,
               }}
             />

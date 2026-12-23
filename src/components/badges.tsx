@@ -55,9 +55,9 @@ export function Badges({ stats }: { stats: ReturnType<typeof computeStats> }) {
   const fresh = useNewBadges(unlocked.map((b) => b.id))
 
   return (
-    <section className="glass-card rounded-3xl p-4">
+    <section className="surface p-5">
       <header className="flex items-baseline justify-between">
-        <h2 className="font-display text-lg font-extrabold">{t('badges.title')}</h2>
+        <h2 className="font-display text-xl font-extrabold">{t('badges.title')}</h2>
         <span className="text-sm font-semibold text-muted-foreground tabular-nums">
           {t('badges.count', { n: unlocked.length, total: badges.length })}
         </span>
@@ -92,14 +92,14 @@ function BadgeGroup({
   const hasFresh = badges.some((b) => fresh.has(b.id))
 
   return (
-    <details className="group rounded-xl border border-input" open={hasFresh || undefined}>
+    <details className="group rounded-2xl bg-muted" open={hasFresh || undefined}>
       <summary className="flex cursor-pointer list-none items-center gap-3 p-3 [&::-webkit-details-marker]:hidden">
-        <Icon className="size-5 shrink-0 text-[var(--lagoon)]" aria-hidden="true" />
+        <Icon className="size-5 shrink-0 text-foreground" aria-hidden="true" />
         <span className="flex min-w-0 flex-1 flex-col">
           <span className="flex items-center gap-2 text-sm font-bold">
             {t(`badges.cat.${kind}` as MessageKey)}
             {hasFresh && (
-              <span className="rounded-full bg-[var(--lagoon)] px-2 text-[0.65rem] font-extrabold uppercase text-[var(--lagoon-foreground)]">
+              <span className="rounded-full bg-[var(--ball)] px-2 text-xs font-extrabold text-bowl">
                 {t('badges.new')}
               </span>
             )}
@@ -138,21 +138,16 @@ function BadgeItem({ badge: b, isNew }: { badge: BadgeProgress; isNew: boolean }
   return (
     <li
       title={detail}
-      className={`relative flex flex-col gap-1.5 rounded-xl border p-3 ${
-        b.unlocked
-          ? 'border-[var(--lagoon)] bg-[var(--lagoon)]/10'
-          : 'border-input text-muted-foreground'
+      className={`relative flex flex-col gap-1.5 rounded-2xl p-3 ${
+        b.unlocked ? 'bg-min text-min-foreground' : 'bg-card text-muted-foreground'
       }`}
     >
       <span className="flex items-center gap-2">
-        <Icon
-          className={`size-5 shrink-0 ${b.unlocked ? 'text-[var(--lagoon)]' : 'opacity-50'}`}
-          aria-hidden="true"
-        />
+        <Icon className={`size-5 shrink-0 ${b.unlocked ? '' : 'opacity-50'}`} aria-hidden="true" />
         <span className="text-sm leading-tight font-bold">{t(`badge.${b.id}` as MessageKey)}</span>
       </span>
       {isNew && (
-        <span className="absolute -top-2 right-2 rounded-full bg-[var(--lagoon)] px-2 text-[0.65rem] font-extrabold uppercase text-[var(--lagoon-foreground)]">
+        <span className="absolute -top-2 right-2 rounded-full bg-[var(--ball)] px-2 text-xs font-extrabold text-bowl">
           {t('badges.new')}
         </span>
       )}
@@ -164,7 +159,7 @@ function BadgeItem({ badge: b, isNew }: { badge: BadgeProgress; isNew: boolean }
           <span className="text-xs tabular-nums">{detail}</span>
           <span className="h-1 overflow-hidden rounded-full bg-foreground/10" aria-hidden="true">
             <span
-              className="block h-full rounded-full bg-[var(--lagoon)]"
+              className="block h-full rounded-full bg-goal"
               style={{ width: `${progress * 100}%` }}
             />
           </span>

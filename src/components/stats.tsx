@@ -33,7 +33,7 @@ function DayTooltip({
   return (
     <span
       role="tooltip"
-      className={`pointer-events-none invisible absolute bottom-full z-30 mb-2 flex flex-col items-start rounded-lg border border-border bg-popover px-3 py-2 text-left text-xs font-semibold whitespace-nowrap text-popover-foreground opacity-0 shadow-md transition-opacity duration-100 group-hover/day:visible group-hover/day:opacity-100 group-focus-visible/day:visible group-focus-visible/day:opacity-100 motion-reduce:transition-none ${TOOLTIP_ALIGN[align]}`}
+      className={`pointer-events-none invisible absolute bottom-full z-30 mb-2 flex flex-col items-start rounded-xl bg-popover px-3 py-2 text-left text-xs font-semibold whitespace-nowrap text-popover-foreground opacity-0 shadow-md transition-opacity duration-100 group-hover/day:visible group-hover/day:opacity-100 group-focus-visible/day:visible group-focus-visible/day:opacity-100 motion-reduce:transition-none ${TOOLTIP_ALIGN[align]}`}
     >
       <span className="font-bold">{date}</span>
       <span className="text-muted-foreground">
@@ -71,23 +71,23 @@ export function WeeklyChart({
   const active = hover ?? values.length - 1
 
   return (
-    <figure className="glass-card rounded-3xl p-4">
+    <figure className="surface p-5">
       <figcaption className="flex items-baseline justify-between">
-        <span className="font-display text-lg font-extrabold">{t('chart.last7')}</span>
+        <span className="font-display text-xl font-extrabold">{t('chart.last7')}</span>
         <span className="text-sm font-semibold text-muted-foreground tabular-nums">
           {capitalize(dayFmt.format(days[active]))} · {formatH(values[active])}
         </span>
       </figcaption>
       <div className="relative mt-4 h-36">
         <div
-          className="pointer-events-none absolute inset-x-0 border-t border-dashed border-input"
+          className="pointer-events-none absolute left-0 right-8 border-t border-dashed border-input"
           style={{ bottom: `${(goalHours / max) * 100}%` }}
         >
-          <span className="absolute -top-4 right-0 text-[10px] font-bold text-muted-foreground">
+          <span className="absolute -top-2 -right-8 text-xs font-bold text-muted-foreground">
             {goalHours}h
           </span>
         </div>
-        <div className="absolute inset-0 flex items-end gap-[2px] border-b border-input">
+        <div className="absolute inset-y-0 right-8 left-0 flex items-end gap-[2px]">
           {values.map((v, i) => (
             <button
               key={dayKey(days[i])}
@@ -100,14 +100,14 @@ export function WeeklyChart({
               className="flex h-full flex-1 items-end justify-center"
             >
               <span
-                className="w-3/5 rounded-t-[4px] transition-opacity"
+                className="w-1/2 max-w-7 rounded-full transition-opacity"
                 style={{
                   height: `${(v / max) * 100}%`,
-                  minHeight: v > 0 ? 4 : 0,
+                  minHeight: v > 0 ? 8 : 0,
                   backgroundColor:
                     dayLevels.get(dayKey(days[i])) === 'goal'
-                      ? 'var(--lagoon)'
-                      : 'color-mix(in oklab, var(--lagoon) 40%, transparent)',
+                      ? 'var(--level-goal)'
+                      : 'var(--level-min)',
                   opacity: hover === null || hover === i ? 1 : 0.45,
                 }}
               />
@@ -115,7 +115,7 @@ export function WeeklyChart({
           ))}
         </div>
       </div>
-      <div className="mt-1 flex gap-[2px]">
+      <div className="mt-1 mr-8 flex gap-[2px]">
         {days.map((d) => (
           <span
             key={dayKey(d)}
@@ -130,8 +130,8 @@ export function WeeklyChart({
 }
 
 const LEVEL_CLASS: Record<DayLevel, string> = {
-  goal: 'bg-[var(--lagoon)] text-[var(--lagoon-foreground)]',
-  min: 'bg-[var(--lagoon)]/25 text-foreground ring-1 ring-inset ring-[var(--lagoon)]/60',
+  goal: 'bg-goal text-goal-foreground',
+  min: 'bg-min text-min-foreground',
 }
 
 /**
@@ -171,24 +171,24 @@ export function MonthCalendar({
   )
 
   return (
-    <section className="glass-card rounded-3xl p-4">
+    <section className="surface p-5">
       <header className="flex items-center justify-between">
         <button
           type="button"
           onClick={() => setOffset(offset - 1)}
-          className="px-2 text-lg font-bold"
+          className="btn-soft grid size-10 place-items-center rounded-full text-lg font-bold"
           aria-label={t('calendar.prev')}
         >
           ‹
         </button>
-        <h2 className="font-display text-lg font-extrabold">
+        <h2 className="font-display text-xl font-extrabold">
           {capitalize(monthFmt.format(first))}
         </h2>
         <button
           type="button"
           onClick={() => setOffset(offset + 1)}
           disabled={offset >= 0}
-          className="px-2 text-lg font-bold disabled:opacity-30"
+          className="btn-soft grid size-10 place-items-center rounded-full text-lg font-bold disabled:opacity-30"
           aria-label={t('calendar.next')}
         >
           ›
@@ -263,7 +263,7 @@ export function MonthCalendar({
                 setSharing(false)
               }
             }}
-            className="inline-flex items-center gap-2 glass rounded-full px-4 py-2 text-sm font-bold disabled:opacity-50"
+            className="inline-flex items-center gap-2 btn-soft rounded-full px-4 py-2 text-sm font-bold disabled:opacity-50"
           >
             <Share2 className="size-4" aria-hidden="true" />
             {t('share.button')}
@@ -283,10 +283,10 @@ export function MonthCalendar({
 const HEATMAP_WEEKS = 26
 
 const HEAT_CLASS = {
-  none: 'bg-foreground/[0.07]',
-  short: 'bg-[var(--lagoon)]/20',
-  min: 'bg-[var(--lagoon)]/55',
-  goal: 'bg-[var(--lagoon)]',
+  none: 'bg-foreground/[0.06]',
+  short: 'bg-min/45',
+  min: 'bg-min',
+  goal: 'bg-goal',
 }
 
 /**
@@ -335,8 +335,8 @@ export function FastingHeatmap({
   ] as const
 
   return (
-    <section className="glass-card rounded-3xl p-4">
-      <h2 className="font-display text-lg font-extrabold">{t('heatmap.title')}</h2>
+    <section className="surface p-5">
+      <h2 className="font-display text-xl font-extrabold">{t('heatmap.title')}</h2>
       <p className="text-xs text-muted-foreground">{t('heatmap.desc')}</p>
       <div className="mt-3 flex gap-[3px]">
         <div className="flex shrink-0 flex-col gap-[3px] pr-1 text-[9px] font-bold text-muted-foreground">
@@ -372,7 +372,7 @@ export function FastingHeatmap({
                         date={capitalize(dayFmt.format(date))}
                         hours={hours}
                         status={status}
-                        align={w < 4 ? 'start' : w >= HEATMAP_WEEKS - 4 ? 'end' : 'center'}
+                        align={w < 9 ? 'start' : w >= HEATMAP_WEEKS - 9 ? 'end' : 'center'}
                       />
                     )}
                   </span>

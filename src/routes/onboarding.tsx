@@ -44,11 +44,11 @@ function Onboarding() {
     'w-full rounded-full bg-primary px-6 py-4 text-lg font-extrabold text-primary-foreground disabled:opacity-50'
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-sm flex-col gap-8 px-6 pt-[calc(1.5rem+env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-      <span className="font-display text-3xl font-extrabold tracking-tight">
+    <main className="on-field flex min-h-dvh flex-col gap-6 px-4 sm:px-6 md:pt-12 pt-[calc(1.5rem+env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+      <span className="mx-auto w-full max-w-xl px-2 font-display text-3xl font-extrabold tracking-tight">
         <Logo />
       </span>
-      <div className="flex flex-1 flex-col justify-center gap-6">
+      <div className="surface mx-auto my-auto flex w-full max-w-xl flex-col gap-6 p-6 sm:p-8">
         <div className="flex flex-col gap-2">
           <h1 className="font-display text-4xl font-extrabold tracking-tight">
             {step === 'goal' ? t('onboarding.title') : t('onboarding.body.title')}
@@ -71,40 +71,40 @@ function Onboarding() {
           </>
         )}
         {error && <p className="text-sm text-destructive">{error}</p>}
-      </div>
-      {step === 'goal' ? (
-        <button
-          type="button"
-          onClick={() =>
-            save({ targetHours: hours, eatingWindowHours: windowHours }, () =>
-              currentUser()?.bodyTracking ? navigate({ to: '/' }) : setStep('body'),
-            )
-          }
-          disabled={busy}
-          className={primary}
-        >
-          {t('onboarding.continue')}
-        </button>
-      ) : (
-        <div className="flex flex-col gap-3">
+        {step === 'goal' ? (
           <button
             type="button"
-            onClick={() => save({ bodyTracking: 'on' }, () => navigate({ to: '/' }))}
+            onClick={() =>
+              save({ targetHours: hours, eatingWindowHours: windowHours }, () =>
+                currentUser()?.bodyTracking ? navigate({ to: '/' }) : setStep('body'),
+              )
+            }
             disabled={busy}
             className={primary}
           >
-            {t('onboarding.body.yes')}
+            {t('onboarding.continue')}
           </button>
-          <button
-            type="button"
-            onClick={() => save({ bodyTracking: 'off' }, () => navigate({ to: '/' }))}
-            disabled={busy}
-            className="w-full glass rounded-full px-6 py-4 text-lg font-extrabold disabled:opacity-50"
-          >
-            {t('onboarding.body.no')}
-          </button>
-        </div>
-      )}
+        ) : (
+          <div className="flex flex-col gap-3">
+            <button
+              type="button"
+              onClick={() => save({ bodyTracking: 'on' }, () => navigate({ to: '/' }))}
+              disabled={busy}
+              className={primary}
+            >
+              {t('onboarding.body.yes')}
+            </button>
+            <button
+              type="button"
+              onClick={() => save({ bodyTracking: 'off' }, () => navigate({ to: '/' }))}
+              disabled={busy}
+              className="w-full btn-soft rounded-full px-6 py-4 text-lg font-extrabold disabled:opacity-50"
+            >
+              {t('onboarding.body.no')}
+            </button>
+          </div>
+        )}
+      </div>
     </main>
   )
 }

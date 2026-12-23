@@ -92,12 +92,12 @@ export function DataSection() {
   }
 
   const button =
-    'inline-flex items-center gap-2 glass rounded-full px-4 py-2 text-sm font-bold disabled:opacity-50'
+    'inline-flex items-center gap-2 btn-soft rounded-full px-4 py-2.5 text-sm font-bold disabled:opacity-50'
 
   return (
-    <section className="flex min-w-0 flex-col gap-4 glass-card rounded-3xl p-4 lg:p-6">
+    <section className="flex min-w-0 flex-col gap-4 surface p-5 lg:p-6">
       <div>
-        <h2 className="font-display text-lg font-extrabold">{t('data.title')}</h2>
+        <h2 className="font-display text-xl font-extrabold">{t('data.title')}</h2>
         <p className="text-sm text-muted-foreground">{t('data.desc')}</p>
       </div>
 
@@ -136,7 +136,7 @@ export function DataSection() {
 
       {message && <output className="text-sm font-semibold">{message}</output>}
 
-      <details className="group rounded-xl border border-input px-4 py-3 text-sm">
+      <details className="group rounded-2xl bg-muted px-4 py-3 text-sm">
         <summary className="cursor-pointer font-bold">{t('data.format')}</summary>
         <div className="mt-3 flex flex-col gap-3">
           <p className="text-muted-foreground">{t('data.formatIntro')}</p>
@@ -146,16 +146,14 @@ export function DataSection() {
                 <div className="flex items-center gap-2">
                   <code>{c}</code>
                   {REQUIRED.has(c) && (
-                    <span className="text-xs uppercase tracking-wider text-muted-foreground">
-                      {t('data.col.required')}
-                    </span>
+                    <span className="text-xs text-muted-foreground">{t('data.col.required')}</span>
                   )}
                 </div>
                 <p className="text-muted-foreground">{t(`data.col.${c}` as MessageKey)}</p>
               </li>
             ))}
           </ul>
-          <pre className="max-w-full overflow-x-auto rounded-lg bg-muted/60 p-3 text-xs">
+          <pre className="max-w-full overflow-x-auto rounded-lg bg-card p-3 text-xs">
             {templateCsv(t('data.templateNote')).replace(/^﻿/, '').trim()}
           </pre>
           <button
@@ -187,7 +185,7 @@ function ImportPreview({
 }) {
   const { rows, duplicates, overlaps, errors } = preview
   return (
-    <div className="flex flex-col gap-3 rounded-xl bg-muted/50 p-4 text-sm">
+    <div className="flex flex-col gap-3 rounded-2xl bg-muted p-4 text-sm">
       <p className="font-bold">
         {rows.length > 0 ? t('data.preview', { n: rows.length }) : t('data.nothing')}
       </p>
@@ -199,7 +197,7 @@ function ImportPreview({
       )}
       {errors.length > 0 && (
         <div className="flex flex-col gap-1">
-          <p className="font-semibold text-red-600 dark:text-red-400">
+          <p className="font-semibold text-destructive">
             {t('data.errorsTitle', { n: errors.length })}
           </p>
           <ul className="list-disc pl-5 text-muted-foreground">
@@ -231,7 +229,7 @@ function ImportPreview({
           <button
             type="button"
             onClick={onCancel}
-            className="glass rounded-full px-4 py-2 font-bold"
+            className="btn-soft rounded-full px-4 py-2 font-bold"
           >
             {t('common.cancel')}
           </button>

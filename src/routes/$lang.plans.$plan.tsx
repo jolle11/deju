@@ -1,5 +1,7 @@
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
+import { DayBar } from '#/components/bowl'
 import { StartCta, usePublicLang } from '#/components/public-cta'
+import { PublicPage } from '#/components/public-page'
 import { PLANS } from '#/lib/plans'
 import { asLocale } from '#/lib/public-lang'
 import { PLAN_SLUGS, type PlanSlug } from '#/lib/public-pages'
@@ -43,56 +45,65 @@ function PlanPage() {
   const plan = PLANS[PLAN_SLUGS.indexOf(slug)]
 
   return (
-    <article className="flex flex-col gap-8 lg:max-w-3xl">
-      <header className="flex flex-col gap-4">
-        <Link to="/$lang/plans" params={{ lang }} className="text-sm font-bold">
+    <PublicPage
+      title={copy.pageTitle(item.name).split(' | ')[0]}
+      intro={item.summary}
+      back={
+        <Link to="/$lang/plans" params={{ lang }} className="self-start font-bold">
           ← {SEO_COPY[lang].nav.plans}
         </Link>
-        <h1 className="font-display text-4xl font-extrabold tracking-tight lg:text-6xl">
-          {copy.pageTitle(item.name).split(' | ')[0]}
-        </h1>
-        <p className="text-lg text-muted-foreground">{item.summary}</p>
-      </header>
-
-      <dl className="grid grid-cols-2 gap-3">
-        <div className="glass-card rounded-3xl p-4">
-          <dt className="text-sm text-muted-foreground">{copy.fastLabel}</dt>
-          <dd className="font-display text-4xl font-extrabold">{plan.fastHours}h</dd>
+      }
+    >
+      <dl className="on-bowl grid grid-cols-2 gap-x-6 gap-y-5 rounded-[1.75rem] p-6 lg:p-8">
+        <div className="flex flex-col-reverse gap-1">
+          <dt className="font-semibold text-muted-foreground">{copy.fastLabel}</dt>
+          <dd className="font-display text-6xl leading-none font-extrabold lg:text-8xl">
+            {plan.fastHours}h
+          </dd>
         </div>
-        <div className="glass-card rounded-3xl p-4">
-          <dt className="text-sm text-muted-foreground">{copy.windowLabel}</dt>
-          <dd className="font-display text-4xl font-extrabold">{plan.windowHours}h</dd>
+        <div className="flex flex-col-reverse gap-1 text-right">
+          <dt className="font-semibold text-muted-foreground">{copy.windowLabel}</dt>
+          <dd className="font-display text-6xl leading-none font-extrabold lg:text-8xl">
+            {plan.windowHours}h
+          </dd>
         </div>
+        <DayBar
+          fastHours={plan.fastHours}
+          windowHours={plan.windowHours}
+          className="col-span-2 h-5"
+        />
       </dl>
 
-      <section className="flex flex-col gap-2">
-        <h2 className="font-display text-2xl font-extrabold">{copy.forWhoTitle}</h2>
-        <p>{item.forWho}</p>
-      </section>
-      <section className="flex flex-col gap-2">
-        <h2 className="font-display text-2xl font-extrabold">{copy.exampleTitle}</h2>
-        <p>{item.example}</p>
-      </section>
-      <section className="flex flex-col gap-2">
-        <h2 className="font-display text-2xl font-extrabold">{copy.tipsTitle}</h2>
-        <ul className="list-disc space-y-1 pl-5">
-          {item.tips.map((tip) => (
-            <li key={tip}>{tip}</li>
-          ))}
-        </ul>
-      </section>
+      <div className="grid gap-4 lg:grid-cols-3">
+        <section className="surface flex flex-col gap-2 p-6">
+          <h2 className="font-display text-2xl font-extrabold">{copy.forWhoTitle}</h2>
+          <p>{item.forWho}</p>
+        </section>
+        <section className="surface flex flex-col gap-2 p-6">
+          <h2 className="font-display text-2xl font-extrabold">{copy.exampleTitle}</h2>
+          <p>{item.example}</p>
+        </section>
+        <section className="surface flex flex-col gap-2 p-6">
+          <h2 className="font-display text-2xl font-extrabold">{copy.tipsTitle}</h2>
+          <ul className="list-disc space-y-1 pl-5">
+            {item.tips.map((tip) => (
+              <li key={tip}>{tip}</li>
+            ))}
+          </ul>
+        </section>
+      </div>
 
       <StartCta label={copy.cta} className="self-start" />
 
       <nav className="flex flex-col gap-3">
-        <h2 className="font-display text-xl font-extrabold">{copy.otherPlans}</h2>
+        <h2 className="font-display text-2xl font-extrabold">{copy.otherPlans}</h2>
         <ul className="flex flex-wrap gap-2">
           {PLAN_SLUGS.filter((s) => s !== slug).map((s) => (
             <li key={s}>
               <Link
                 to="/$lang/plans/$plan"
                 params={{ lang, plan: s }}
-                className="block glass rounded-full px-4 py-2 font-bold text-foreground no-underline hover:bg-muted"
+                className="btn-soft block rounded-full px-5 py-3 font-bold no-underline"
               >
                 {copy.items[s].name}
               </Link>
@@ -100,6 +111,6 @@ function PlanPage() {
           ))}
         </ul>
       </nav>
-    </article>
+    </PublicPage>
   )
 }

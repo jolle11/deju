@@ -161,7 +161,7 @@ function Dropdown<T extends string>({
             show()
           }
         }}
-        className={`flex items-center gap-1.5 glass rounded-full text-sm font-bold text-foreground transition-colors hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none ${sidebar ? (collapsed ? 'mx-auto p-2.5' : 'w-full py-2 px-3') : 'p-2 lg:py-1.5 lg:px-2.5'} ${open ? 'bg-muted/60' : ''}`}
+        className={`flex items-center gap-1.5 btn-soft rounded-full text-sm font-bold focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none ${sidebar ? (collapsed ? 'mx-auto p-3' : 'w-full px-4 py-2.5') : 'p-3'} ${open ? 'bg-muted' : ''}`}
       >
         <TriggerIcon className="size-4 text-muted-foreground" />
         {!(sidebar && collapsed) && (
@@ -185,7 +185,7 @@ function Dropdown<T extends string>({
           aria-label={label}
           aria-activedescendant={`${listId}-${active}`}
           onKeyDown={onListKey}
-          className={`absolute z-50 min-w-full animate-in ${sidebar ? 'bottom-full left-0 mb-1.5 origin-bottom-left' : 'right-0 mt-1.5 origin-top-right'}  rounded-xl border border-border bg-popover p-1 text-popover-foreground shadow-lg outline-none fade-in-0 zoom-in-95`}
+          className={`absolute z-50 min-w-full animate-in ${sidebar ? 'bottom-full left-0 mb-1.5 origin-bottom-left' : 'right-0 mt-1.5 origin-top-right'}  rounded-2xl bg-popover p-1.5 ring-1 ring-border text-popover-foreground shadow-lg outline-none fade-in-0 zoom-in-95`}
         >
           {options.map((option, i) => {
             const selected = option.value === value
@@ -201,7 +201,7 @@ function Dropdown<T extends string>({
                 aria-selected={selected}
                 onPointerEnter={() => setActive(i)}
                 onClick={() => pick(option)}
-                className={`flex cursor-pointer items-center gap-2 rounded-lg py-1.5 pr-2 pl-2.5 text-sm whitespace-nowrap ${i === active ? 'bg-muted' : ''} ${selected ? 'font-bold' : ''}`}
+                className={`flex cursor-pointer items-center gap-2 rounded-xl py-1.5 pr-2 pl-2.5 text-sm whitespace-nowrap ${i === active ? 'bg-muted' : ''} ${selected ? 'font-bold' : ''}`}
               >
                 {OptionIcon && <OptionIcon className="size-4 text-muted-foreground" />}
                 <span className="flex-1">{option.label}</span>

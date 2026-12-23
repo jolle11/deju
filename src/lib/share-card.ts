@@ -36,12 +36,12 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
 /** Draws the month summary in the current theme and accent. */
 export async function renderMonthCard(card: MonthCard): Promise<Blob> {
   await document.fonts.ready
-  const background = getComputedStyle(document.body).backgroundColor
-  const foreground = getComputedStyle(document.body).color
-  const muted = resolve('color', 'text-muted-foreground')
-  const accent = resolve('color', '', 'var(--lagoon)')
-  const accentInk = resolve('color', '', 'var(--lagoon-foreground)')
-  const tile = resolve('color', '', 'color-mix(in oklab, currentColor 6%, transparent)')
+  const background = resolve('color', '', 'var(--field)')
+  const foreground = resolve('color', '', 'var(--on-field)')
+  const muted = resolve('color', '', 'color-mix(in oklab, var(--on-field) 86%, var(--field))')
+  const accent = resolve('color', '', 'var(--on-field)')
+  const accentInk = resolve('color', '', 'var(--field)')
+  const tile = resolve('color', '', 'color-mix(in oklab, var(--on-field) 10%, transparent)')
   const display = resolve('fontFamily', 'font-display')
   const body = getComputedStyle(document.body).fontFamily
 
@@ -76,7 +76,7 @@ export async function renderMonthCard(card: MonthCard): Promise<Blob> {
     ctx.fillText(value, x + 36, y + 85)
     ctx.fillStyle = muted
     ctx.font = `700 26px ${body}`
-    ctx.fillText(label.toUpperCase(), x + 36, y + 125)
+    ctx.fillText(label, x + 36, y + 125)
   })
 
   // Month calendar, Monday first

@@ -70,13 +70,12 @@ export function BodySection() {
   }
 
   const { points, change } = weightTrend(items ?? [])
-  const input =
-    'w-full rounded-xl border border-input bg-transparent px-3 py-2 text-sm font-semibold'
+  const input = 'w-full rounded-2xl border border-input bg-muted px-4 py-2 text-base font-semibold'
 
   return (
-    <section className="flex flex-col gap-3 glass-card rounded-3xl p-4">
+    <section className="flex flex-col gap-3 surface p-5">
       <header className="flex items-baseline justify-between">
-        <h2 className="font-display text-lg font-extrabold">{t('body.title')}</h2>
+        <h2 className="font-display text-xl font-extrabold">{t('body.title')}</h2>
         {change !== null && (
           <span className="text-sm font-semibold text-muted-foreground tabular-nums">
             {t('body.change', { v: `${change > 0 ? '+' : ''}${formatKg(change)}` })}
@@ -87,7 +86,7 @@ export function BodySection() {
       {points.length > 1 && <WeightChart kgs={points.map((p) => p.kg)} />}
 
       <form onSubmit={add} className="grid grid-cols-2 gap-2">
-        <label className="col-span-2 flex flex-col gap-1 text-xs font-bold text-muted-foreground">
+        <label className="col-span-2 flex flex-col gap-1 text-sm font-bold text-muted-foreground">
           {t('body.date')}
           <input
             type="datetime-local"
@@ -98,7 +97,7 @@ export function BodySection() {
             className={input}
           />
         </label>
-        <label className="flex flex-col gap-1 text-xs font-bold text-muted-foreground">
+        <label className="flex flex-col gap-1 text-sm font-bold text-muted-foreground">
           {t('body.weight')}
           <input
             inputMode="decimal"
@@ -107,7 +106,7 @@ export function BodySection() {
             className={input}
           />
         </label>
-        <label className="flex flex-col gap-1 text-xs font-bold text-muted-foreground">
+        <label className="flex flex-col gap-1 text-sm font-bold text-muted-foreground">
           {t('body.waist')}
           <input
             inputMode="decimal"
@@ -124,7 +123,7 @@ export function BodySection() {
         <button
           type="submit"
           disabled={busy}
-          className="col-span-2 rounded-full bg-primary px-4 py-2 text-sm font-extrabold text-primary-foreground disabled:opacity-50"
+          className="col-span-2 rounded-full bg-primary px-4 py-3 font-extrabold text-primary-foreground disabled:opacity-50"
         >
           {t('body.add')}
         </button>
@@ -186,8 +185,10 @@ function WeightChart({ kgs }: { kgs: number[] }) {
         <path
           d={path}
           fill="none"
-          stroke="var(--lagoon)"
-          strokeWidth="2"
+          stroke="var(--level-goal)"
+          strokeWidth="4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
           vectorEffect="non-scaling-stroke"
         />
       </svg>

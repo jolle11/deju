@@ -50,7 +50,7 @@ export function PushToggle() {
           aria-checked={enabled}
           checked={enabled}
           onChange={toggle}
-          className="size-6 accent-[var(--lagoon)]"
+          className="size-6 accent-[var(--primary)]"
         />
       </label>
       {error && <p className="text-xs text-destructive">{error}</p>}

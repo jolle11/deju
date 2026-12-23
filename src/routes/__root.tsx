@@ -29,7 +29,7 @@ export const Route = createRootRoute({
           'Temporizador de ayuno intermitente gratis: planes 16:8, 18:6 y OMAD, fases del ayuno, estadísticas y recordatorios.',
       },
       { name: 'application-name', content: 'Deju' },
-      { name: 'theme-color', content: '#0a1418' },
+      { name: 'theme-color', content: '#ffc83a' },
       { name: 'mobile-web-app-capable', content: 'yes' },
       // Still needed for standalone mode on older iOS versions.
       { name: 'apple-mobile-web-app-capable', content: 'yes' },

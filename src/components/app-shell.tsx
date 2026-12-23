@@ -1,7 +1,7 @@
 import { Link, useLocation, useNavigate } from '@tanstack/react-router'
 import { History, LogOut, PanelLeftClose, PanelLeftOpen, Settings, Timer } from 'lucide-react'
-import { type ReactNode, useEffect, useState } from 'react'
-import { Logo } from '#/components/logo'
+import { type ReactNode, useEffect, useState, useSyncExternalStore } from 'react'
+import { Logo, LogoMark } from '#/components/logo'
 import { logout } from '#/lib/auth'
 import type { MessageKey } from '#/lib/messages'
 import { useI18n } from '#/lib/preferences'
@@ -22,40 +22,53 @@ let lastTabIndex = -1
 let sidebarCollapsed = false
 
 /**
- * Page frame for signed-in screens: a thumb-reachable tab bar on mobile and a
- * regular sidebar layout on desktop (lg+).
+ * Page frame for signed-in screens: a tab bar within thumb reach on phones, an
+ * icon rail on tablets and a full sidebar on desktop.
  */
 export function AppShell({ title, children }: { title?: string; children: ReactNode }) {
   const swipe = useTabSwipe()
   const enter = useTabEnterAnimation()
+  const bottomRoom = 'pb-[calc(7rem+env(safe-area-inset-bottom))] md:pb-10'
   return (
-    <div className="lg:flex lg:min-h-dvh" {...swipe}>
+    <div className="md:flex md:min-h-dvh" {...swipe}>
       <SideNav />
-      <main
-        className={`${enter} mx-auto flex min-h-dvh w-full max-w-md flex-col gap-6 px-6 pt-[calc(1.5rem+env(safe-area-inset-top))] pb-[calc(6.5rem+env(safe-area-inset-bottom))] lg:max-w-6xl lg:px-12 lg:pt-10 lg:pb-10`}
-      >
-        <header className="flex items-center justify-between gap-4">
-          {title ? (
-            <h1 className="font-display text-3xl font-extrabold tracking-tight lg:text-4xl">
-              {title}
-            </h1>
-          ) : (
-            // Pages without a title show the brand on mobile; desktop has it in the sidebar.
-            <span className="font-display text-3xl font-extrabold tracking-tight lg:hidden">
+      {title ? (
+        <main className="flex min-h-dvh min-w-0 flex-1 flex-col">
+          <header className="on-field px-6 pt-[calc(1.5rem+env(safe-area-inset-top))] pb-6 md:px-8 md:pt-12 md:pb-8 lg:px-12">
+            <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4">
+              <h1 className="font-display text-4xl font-extrabold tracking-tight lg:text-6xl">
+                {title}
+              </h1>
+              <QuickPrefs className="ml-auto md:hidden" />
+            </div>
+          </header>
+          <div
+            className={`${enter} mx-auto flex w-full max-w-[calc(72rem+6rem)] flex-1 flex-col gap-6 px-4 pt-6 md:px-8 lg:px-12 lg:pt-8 ${bottomRoom}`}
+          >
+            {children}
+          </div>
+        </main>
+      ) : (
+        // The timer fills the whole screen with the brand field.
+        <main
+          className={`on-field flex min-h-dvh min-w-0 flex-1 flex-col gap-4 px-6 pt-[calc(1.5rem+env(safe-area-inset-top))] md:px-8 md:pt-10 lg:px-12 ${bottomRoom}`}
+        >
+          <header className="flex items-center justify-between gap-4 md:hidden">
+            <span className="font-display text-3xl font-extrabold tracking-tight">
               <Logo />
             </span>
-          )}
-          <QuickPrefs className="ml-auto lg:hidden" />
-        </header>
-        {children}
-      </main>
+            <QuickPrefs />
+          </header>
+          <div className={`${enter} flex flex-1 flex-col`}>{children}</div>
+        </main>
+      )}
       <BottomNav />
     </div>
   )
 }
 
 /**
- * Mobile-only slide-in when switching tabs, from the side of the tab we're
+ * Phone-only slide-in when switching tabs, from the side of the tab we're
  * coming towards so it matches the swipe direction.
  */
 function useTabEnterAnimation() {
@@ -64,8 +77,8 @@ function useTabEnterAnimation() {
   const [animation] = useState(() => {
     if (lastTabIndex === -1 || index === -1 || index === lastTabIndex) return ''
     const from =
-      index > lastTabIndex ? 'max-lg:slide-in-from-right-12' : 'max-lg:slide-in-from-left-12'
-    return `max-lg:animate-in max-lg:fade-in-0 max-lg:duration-200 max-lg:ease-out motion-reduce:animate-none ${from}`
+      index > lastTabIndex ? 'max-md:slide-in-from-right-12' : 'max-md:slide-in-from-left-12'
+    return `max-md:animate-in max-md:fade-in-0 max-md:duration-200 max-md:ease-out motion-reduce:animate-none ${from}`
   })
   useEffect(() => {
     if (index !== -1) lastTabIndex = index
@@ -90,7 +103,7 @@ function useTabSwipe() {
       const target = event.target as HTMLElement
       if (
         event.touches.length !== 1 ||
-        window.matchMedia('(min-width: 1024px)').matches ||
+        window.matchMedia('(min-width: 768px)').matches ||
         target.closest('[role="dialog"], dialog, input, textarea, select, [data-no-swipe]') ||
         isInHorizontalScroller(target)
       ) {
@@ -124,10 +137,26 @@ function isInHorizontalScroller(element: HTMLElement | null) {
   return false
 }
 
+const TABLET = '(max-width: 1023px)'
+
+/** Tablets have no room for the full sidebar, so they always get the rail. */
+function useIsTablet() {
+  return useSyncExternalStore(
+    (onChange) => {
+      const query = window.matchMedia(TABLET)
+      query.addEventListener('change', onChange)
+      return () => query.removeEventListener('change', onChange)
+    },
+    () => window.matchMedia(TABLET).matches,
+    () => false,
+  )
+}
+
 function SideNav() {
   const { t } = useI18n()
   const navigate = useNavigate()
-  const [collapsed, setCollapsed] = useState(sidebarCollapsed)
+  const [userCollapsed, setCollapsed] = useState(sidebarCollapsed)
+  const collapsed = useIsTablet() || userCollapsed
   const [tooltipDismissed, setTooltipDismissed] = useState(false)
 
   useEffect(() => {
@@ -157,18 +186,20 @@ function SideNav() {
   const toggleLabel = t(collapsed ? 'nav.expand' : 'nav.collapse')
 
   return (
-    // Fixed to the viewport (top-4/bottom-4) so it always fits the visible
-    // height; the spacer keeps its room in the flex layout.
+    // Fixed to the viewport so it always fits the visible height; the spacer
+    // keeps its room in the flex layout.
     <div
-      className={`ml-4 hidden shrink-0 transition-[width] duration-200 motion-reduce:transition-none lg:block ${collapsed ? 'w-20' : 'w-64'}`}
+      className={`hidden shrink-0 transition-[width] duration-200 motion-reduce:transition-none md:block ${collapsed ? 'w-24' : 'w-64'}`}
     >
       <aside
-        className={`glass !fixed top-4 bottom-4 left-4 z-20 flex flex-col gap-8 rounded-[2rem] py-8 transition-[width,padding] duration-200 motion-reduce:transition-none ${collapsed ? 'w-20 px-3' : 'w-64 px-5'}`}
+        className={`on-bowl fixed inset-y-0 left-0 z-20 flex flex-col gap-8 py-8 [@media(max-height:560px)]:gap-3 [@media(max-height:560px)]:py-4 transition-[width,padding] duration-200 motion-reduce:transition-none ${collapsed ? 'w-24 px-4' : 'w-64 px-5'}`}
       >
         <div
-          className={`flex h-10 items-center ${collapsed ? 'justify-center' : 'justify-between pl-3'}`}
+          className={`flex items-center ${collapsed ? 'flex-col gap-4' : 'h-10 justify-between pl-3'}`}
         >
-          {!collapsed && (
+          {collapsed ? (
+            <LogoMark className="size-10" />
+          ) : (
             <span className="font-display text-3xl font-extrabold tracking-tight">
               <Logo />
             </span>
@@ -180,7 +211,7 @@ function SideNav() {
             aria-expanded={!collapsed}
             aria-controls="desktop-navigation"
             {...tooltipEvents}
-            className="group/sidebar-action relative flex size-10 shrink-0 items-center justify-center rounded-xl text-muted-foreground hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="group/sidebar-action relative hidden size-10 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted lg:flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             {collapsed ? (
               <PanelLeftOpen className="size-5" aria-hidden="true" />
@@ -199,7 +230,7 @@ function SideNav() {
                   activeOptions={{ exact: true }}
                   aria-label={t(label)}
                   {...tooltipEvents}
-                  className={`group/sidebar-action relative flex items-center gap-3 rounded-full py-2.5 font-bold no-underline !text-muted-foreground hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-[status=active]:glass-pill-active data-[status=active]:!text-foreground ${collapsed ? 'justify-center px-0' : 'px-3'}`}
+                  className={`group/sidebar-action relative flex items-center gap-3 rounded-full py-3 font-bold text-muted-foreground no-underline hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-[status=active]:bg-bowl-foreground data-[status=active]:text-bowl ${collapsed ? 'justify-center px-0' : 'px-4'}`}
                 >
                   <Icon className="size-5 shrink-0" strokeWidth={2.25} aria-hidden="true" />
                   {collapsed ? (
@@ -212,7 +243,11 @@ function SideNav() {
             ))}
           </ul>
         </nav>
-        <QuickPrefs variant="sidebar" collapsed={collapsed} className="mt-auto" />
+        <QuickPrefs
+          variant="sidebar"
+          collapsed={collapsed}
+          className="mt-auto [@media(max-height:560px)]:hidden"
+        />
         <button
           type="button"
           aria-label={t('settings.logout')}
@@ -221,7 +256,7 @@ function SideNav() {
             await logout()
             navigate({ to: '/welcome' })
           }}
-          className={`group/sidebar-action relative -mt-4 flex items-center gap-3 rounded-full py-2.5 text-left font-bold text-red-500 hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:text-red-400 ${collapsed ? 'justify-center px-0' : 'px-3'}`}
+          className={`group/sidebar-action relative -mt-4 [@media(max-height:560px)]:mt-auto flex items-center gap-3 rounded-full py-2.5 text-left font-bold text-muted-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${collapsed ? 'justify-center px-0' : 'px-4'}`}
         >
           <LogOut className="size-5 shrink-0" strokeWidth={2.25} aria-hidden="true" />
           {collapsed ? (
@@ -239,25 +274,25 @@ function SidebarTooltip({ label, dismissed }: { label: string; dismissed: boolea
   return (
     <span
       aria-hidden="true"
-      className={`absolute top-1/2 left-full z-50 ml-3 -translate-y-1/2 rounded-lg border border-border bg-popover px-3 py-2 text-sm font-semibold whitespace-nowrap text-popover-foreground shadow-md ${dismissed ? 'invisible' : 'invisible group-hover/sidebar-action:visible group-hover/sidebar-action:delay-100 group-focus-visible/sidebar-action:visible'} transition-[visibility] duration-0 motion-reduce:transition-none`}
+      className={`absolute top-1/2 left-full z-50 ml-3 -translate-y-1/2 rounded-xl bg-popover px-3 py-2 text-sm font-semibold whitespace-nowrap text-popover-foreground shadow-lg ${dismissed ? 'invisible' : 'invisible group-hover/sidebar-action:visible group-hover/sidebar-action:delay-100 group-focus-visible/sidebar-action:visible'} transition-[visibility] duration-0 motion-reduce:transition-none`}
     >
       {label}
     </span>
   )
 }
 
-/** Fixed tab bar, padded for the iOS home indicator. Mobile/tablet only. */
+/** Fixed tab bar, padded for the iOS home indicator. Phones only. */
 function BottomNav() {
   const { t } = useI18n()
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-10 px-5 pb-[max(0.75rem,calc(env(safe-area-inset-bottom)-0.5rem))] lg:hidden">
-      <ul className="glass mx-auto flex max-w-sm rounded-full p-1.5">
+    <nav className="fixed inset-x-0 bottom-0 z-10 px-4 pb-[max(0.75rem,calc(env(safe-area-inset-bottom)-0.5rem))] md:hidden">
+      <ul className="on-bowl mx-auto flex max-w-sm rounded-full p-1.5">
         {TABS.map(({ to, label, Icon }) => (
           <li key={to} className="flex-1">
             <Link
               to={to}
               activeOptions={{ exact: true }}
-              className="group/tab flex flex-col items-center gap-0.5 rounded-full py-1.5 text-[0.7rem] font-bold no-underline !text-muted-foreground transition-colors duration-200 data-[status=active]:glass-pill-active data-[status=active]:!text-foreground"
+              className="group/tab flex flex-col items-center gap-0.5 rounded-full py-1.5 text-[0.7rem] font-bold text-muted-foreground no-underline data-[status=active]:bg-bowl-foreground data-[status=active]:text-bowl"
             >
               <span className="flex h-7 items-center justify-center">
                 <Icon className="size-[1.35rem]" strokeWidth={2.25} aria-hidden="true" />

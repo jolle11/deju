@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
+import { DayBar } from '#/components/bowl'
 import { StartCta, usePublicLang } from '#/components/public-cta'
+import { PublicPage } from '#/components/public-page'
 import { PLANS } from '#/lib/plans'
 import { asLocale } from '#/lib/public-lang'
 import { PLAN_SLUGS } from '#/lib/public-pages'
@@ -31,34 +33,35 @@ function Plans() {
   const lang = usePublicLang()
   const copy = SEO_COPY[lang].plans
   return (
-    <article className="flex flex-col gap-8">
-      <header className="flex flex-col gap-4">
-        <h1 className="font-display text-4xl font-extrabold tracking-tight lg:text-6xl">
-          {copy.h1}
-        </h1>
-        <p className="text-lg text-muted-foreground lg:max-w-2xl">{copy.intro}</p>
-      </header>
-      <ul className="flex flex-col gap-3">
+    <PublicPage title={copy.h1} intro={copy.intro}>
+      <ul className="flex flex-col gap-4">
         {PLAN_SLUGS.map((slug, i) => (
           <li key={slug}>
             <Link
               to="/$lang/plans/$plan"
               params={{ lang, plan: slug }}
-              className="flex flex-col gap-2 glass-card rounded-3xl p-5 text-foreground no-underline hover:bg-muted"
+              className="surface grid gap-x-8 gap-y-4 p-6 no-underline hover:bg-muted md:grid-cols-[12rem_1fr] md:items-center"
             >
-              <h2 className="font-display text-2xl font-extrabold">
-                {copy.items[slug].name}{' '}
-                <span className="text-base font-bold text-muted-foreground">
-                  · {copy.fastLabel}: {PLANS[i].fastHours} · {copy.windowLabel}:{' '}
-                  {PLANS[i].windowHours}
-                </span>
+              <h2 className="font-display text-5xl leading-none font-extrabold tracking-tight">
+                {copy.items[slug].name}
               </h2>
-              <p className="text-muted-foreground">{copy.items[slug].summary}</p>
+              <div className="flex flex-col gap-3">
+                <DayBar fastHours={PLANS[i].fastHours} windowHours={PLANS[i].windowHours} />
+                <p className="flex flex-wrap justify-between gap-x-6 text-sm font-bold">
+                  <span>
+                    {copy.fastLabel}: {PLANS[i].fastHours}
+                  </span>
+                  <span>
+                    {copy.windowLabel}: {PLANS[i].windowHours}h
+                  </span>
+                </p>
+                <p className="text-muted-foreground">{copy.items[slug].summary}</p>
+              </div>
             </Link>
           </li>
         ))}
       </ul>
       <StartCta label={copy.cta} className="self-start" />
-    </article>
+    </PublicPage>
   )
 }

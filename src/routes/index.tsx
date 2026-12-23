@@ -2,6 +2,7 @@ import { createFileRoute, Link, redirect } from '@tanstack/react-router'
 import { Info } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AppShell } from '#/components/app-shell'
+import { Bowl } from '#/components/bowl'
 import { Dialog } from '#/components/dialog'
 import { FastDialog } from '#/components/fast-dialog'
 import { Delayed, Skeleton } from '#/components/skeleton'
@@ -213,27 +214,30 @@ function Home() {
   const goalMs = fast ? fast.targetHours * 3_600_000 : 0
   const progress = fast ? Math.min(1, elapsed / goalMs) : 0
   const { zone, next } = zoneAt(elapsed)
+  // Between fasts the bar shows how much of the eating window has gone by.
+  const windowProgress =
+    lastEnded && eatingWindowHours > 0
+      ? Math.min(1, (now - new Date(lastEnded.endedAt).getTime()) / (eatingWindowHours * 3_600_000))
+      : undefined
 
   return (
     <AppShell>
-      <div className="flex flex-1 flex-col items-center justify-center gap-6 lg:gap-8">
-        <ProgressRing
-          progress={progress}
+      <div className={HOME_LAYOUT}>
+        <Bowl
+          food={fast && progress < 1 ? 'waiting' : 'inside'}
+          progress={fast ? progress : windowProgress}
           color={fast ? zone.color : undefined}
           syncing={fast?.id === ''}
+          className={BOWL_SIZE}
         >
           {fast ? (
             <>
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">
+              <span className="text-sm font-bold text-muted-foreground">
                 {progress >= 1 ? t('home.goalReached') : t('home.fastOf', { h: fast.targetHours })}
               </span>
-              <span className="font-display text-5xl font-extrabold tracking-tight tabular-nums lg:text-6xl">
-                {formatDuration(elapsed)}
-              </span>
+              <span className={TIMER_CLASS}>{formatDuration(elapsed)}</span>
               {progress >= 1 ? (
-                <span className="text-sm font-semibold text-muted-foreground tabular-nums">
-                  +{formatDuration(elapsed - goalMs)}
-                </span>
+                <span className={BOWL_NOTE}>+{formatDuration(elapsed - goalMs)}</span>
               ) : (
                 <NextMilestone
                   t={t}
@@ -253,18 +257,14 @@ function Home() {
               now={now}
             />
           )}
-        </ProgressRing>
+        </Bowl>
         {/* Announces milestones to screen readers; the ticking timer itself stays silent. */}
         <p aria-live="polite" className="sr-only">
           {fast && (progress >= 1 ? t('home.goalReached') : t(`zone.${zone.id}`))}
         </p>
-        {lastEnded && <StreakStrip t={t} locale={locale} items={week} />}
-        {fast && (
-          <div className="w-full max-w-sm">
-            <ZoneCard t={t} zone={zone} next={next} elapsed={elapsed} />
-          </div>
-        )}
-        <div className="flex w-full max-w-sm flex-col items-center gap-3">
+        <div className="flex w-full max-w-md flex-col items-center gap-4 lg:gap-6">
+          {fast && <ZoneCard t={t} zone={zone} next={next} elapsed={elapsed} />}
+          {lastEnded && <StreakStrip t={t} locale={locale} items={week} />}
           {notice && (
             <p role="alert" className="text-center text-sm font-semibold text-destructive">
               {notice}
@@ -283,7 +283,7 @@ function Home() {
               <button
                 type="button"
                 onClick={stop}
-                className="w-full rounded-full bg-destructive px-6 py-4 text-lg font-extrabold text-white"
+                className="w-full rounded-full bg-destructive px-6 py-4 text-lg font-extrabold text-destructive-foreground"
               >
                 {t('home.stop')}
               </button>
@@ -321,28 +321,35 @@ function HomeSkeleton() {
   return (
     <AppShell>
       <Delayed>
-        <div className="flex flex-1 flex-col items-center justify-center gap-6 lg:gap-8">
-          <ProgressRing progress={0}>
-            <Skeleton className="h-14 w-40 lg:h-16 lg:w-48" />
-            <Skeleton className="h-4 w-24" />
-          </ProgressRing>
-          <div className="flex gap-3">
-            {Array.from({ length: 5 }, (_, i) => (
-              // biome-ignore lint/suspicious/noArrayIndexKey: static placeholders
-              <Skeleton key={i} className="size-9 rounded-full" />
-            ))}
+        <div className={HOME_LAYOUT}>
+          <Bowl food="inside" className={BOWL_SIZE}>
+            <Skeleton className="h-14 w-40" />
+            <Skeleton className="mt-2 h-4 w-24" />
+          </Bowl>
+          <div className="flex w-full max-w-md flex-col gap-4 lg:gap-6">
+            <Skeleton className="h-24 rounded-[1.75rem]" />
+            <Skeleton className="h-15 rounded-full" />
           </div>
-          <Skeleton className="h-15 w-full max-w-sm rounded-full" />
         </div>
       </Delayed>
     </AppShell>
   )
 }
 
+const HOME_LAYOUT =
+  'grid flex-1 content-center items-center justify-items-center gap-5 md:gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-12'
+const BOWL_SIZE = 'max-w-[20rem] sm:max-w-sm md:max-w-md lg:max-w-[34rem]'
+const TIMER_CLASS =
+  'font-display text-[2.9rem] leading-none font-extrabold tracking-tight tabular-nums sm:text-6xl lg:text-7xl'
+
+/** Last line in the bowl, where it narrows. */
+const BOWL_NOTE =
+  'max-w-44 text-xs font-semibold text-balance text-muted-foreground tabular-nums sm:max-w-60 sm:text-sm'
+
 const STRIP_CLASS = {
-  goal: 'bg-[var(--lagoon)] text-white',
-  min: 'bg-[var(--lagoon)]/25 text-foreground ring-2 ring-inset ring-[var(--lagoon)]/60',
-  none: 'border-2 border-foreground/20 text-muted-foreground',
+  goal: 'bg-goal text-goal-foreground',
+  min: 'bg-min text-min-foreground',
+  none: 'bg-muted text-muted-foreground',
 }
 
 /**
@@ -353,7 +360,11 @@ const STRIP_CLASS = {
 function StreakStrip({ t, locale, items }: { t: Translate; locale: string; items: Fast[] }) {
   const days = recentDays(items, STRIP_DAYS)
   return (
-    <Link to="/history" className="flex items-end gap-3" aria-label={t('home.recent')}>
+    <Link
+      to="/history"
+      className="surface flex w-full justify-between px-4 py-3 no-underline sm:px-5 sm:py-4"
+      aria-label={t('home.recent')}
+    >
       {days.map(({ date, level }) => (
         <span
           key={dayKey(date)}
@@ -361,13 +372,13 @@ function StreakStrip({ t, locale, items }: { t: Translate; locale: string; items
           title={capitalize(date.toLocaleDateString(locale, { dateStyle: 'full' }))}
         >
           <span
-            className={`grid size-9 place-items-center rounded-full text-[0.65rem] font-extrabold tabular-nums ${
+            className={`grid size-9 place-items-center rounded-full text-xs font-extrabold tabular-nums ${
               STRIP_CLASS[level ?? 'none']
             }`}
           >
             {date.getDate()}
           </span>
-          <span className="text-[0.65rem] font-semibold uppercase text-muted-foreground">
+          <span className="text-xs font-semibold text-muted-foreground uppercase">
             {date.toLocaleDateString(locale, { weekday: 'narrow' })}
           </span>
         </span>
@@ -393,7 +404,7 @@ function IdleStatus({
   if (!lastEnded) {
     return (
       <>
-        <span className="font-display text-6xl font-extrabold tracking-tight lg:text-7xl">
+        <span className="font-display text-6xl leading-none font-extrabold tracking-tight lg:text-8xl">
           {targetHours}h
         </span>
         <span className="text-sm font-semibold text-muted-foreground">{t('home.ready')}</span>
@@ -404,14 +415,10 @@ function IdleStatus({
   const untilNext = eatingWindowHours * 3_600_000 - since
   return (
     <>
-      <span className="text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">
-        {t('home.sinceLast')}
-      </span>
-      <span className="font-display text-5xl font-extrabold tracking-tight tabular-nums lg:text-6xl">
-        {formatDuration(since)}
-      </span>
+      <span className="text-sm font-bold text-muted-foreground">{t('home.sinceLast')}</span>
+      <span className={TIMER_CLASS}>{formatDuration(since)}</span>
       {eatingWindowHours > 0 && (
-        <span className="text-sm font-semibold text-muted-foreground tabular-nums">
+        <span className={BOWL_NOTE}>
           {untilNext > 0
             ? t('home.nextFastIn', { t: formatDuration(untilNext) })
             : t('home.timeToFast')}
@@ -435,29 +442,38 @@ function ZoneCard({
   const [open, setOpen] = useState(false)
   const name = t(`zone.${zone.id}`)
   return (
-    <div className="flex w-full items-center gap-3 glass-card rounded-3xl px-4 py-3">
-      <div className="min-w-0 flex-1">
-        <div className="flex items-center gap-2">
-          <span className="size-3 shrink-0 rounded-full" style={{ backgroundColor: zone.color }} />
-          <span className="font-display text-lg font-extrabold">{name}</span>
+    <div className="surface flex w-full flex-col gap-3 px-5 py-4">
+      <div className="flex items-center gap-3">
+        <div className="min-w-0 flex-1">
+          <span className="font-display text-xl font-extrabold">{name}</span>
+          {next && (
+            <p className="text-sm font-semibold text-muted-foreground tabular-nums">
+              {t('home.nextZoneIn', {
+                zone: t(`zone.${next.id}`),
+                t: formatDuration(next.fromHours * 3_600_000 - elapsed),
+              })}
+            </p>
+          )}
         </div>
-        {next && (
-          <p className="mt-1 text-xs font-bold uppercase tracking-wider text-muted-foreground tabular-nums">
-            {t('home.nextZoneIn', {
-              zone: t(`zone.${next.id}`),
-              t: formatDuration(next.fromHours * 3_600_000 - elapsed),
-            })}
-          </p>
-        )}
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label={t('zone.infoFor', { zone: name })}
+          className="btn-soft grid size-11 shrink-0 place-items-center rounded-full active:scale-95"
+        >
+          <Info className="size-5" aria-hidden="true" />
+        </button>
       </div>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        aria-label={t('zone.infoFor', { zone: name })}
-        className="grid size-12 shrink-0 place-items-center glass rounded-full text-foreground transition-colors hover:bg-foreground/10 active:scale-95"
-      >
-        <Info className="size-6" aria-hidden="true" />
-      </button>
+      {/* One segment per stage, colored up to the current one. */}
+      <div className="flex gap-1" aria-hidden="true">
+        {ZONES.map((z) => (
+          <span
+            key={z.id}
+            className="h-2 flex-1 rounded-full bg-muted"
+            style={elapsed >= z.fromHours * 3_600_000 ? { backgroundColor: z.color } : undefined}
+          />
+        ))}
+      </div>
       {open && <ZoneInfoDialog t={t} zone={zone} onClose={() => setOpen(false)} />}
     </div>
   )
@@ -476,20 +492,14 @@ function ZoneInfoDialog({ t, zone, onClose }: { t: Translate; zone: Zone; onClos
         {steps.map(({ label, z, current }) => (
           <li
             key={z.id}
-            className={cn(
-              'rounded-2xl border px-4 py-3',
-              current ? 'border-2' : 'border-input opacity-70',
-            )}
-            style={current ? { borderColor: z.color } : undefined}
+            className={cn('rounded-2xl px-4 py-3', current ? 'bg-muted' : 'border border-input')}
           >
             <div className="flex items-center gap-2">
               <span className="size-3 shrink-0 rounded-full" style={{ backgroundColor: z.color }} />
               <span className="flex-1 font-display text-lg font-extrabold">
                 {t(`zone.${z.id}`)}
               </span>
-              <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                {label}
-              </span>
+              <span className="text-xs font-bold text-muted-foreground">{label}</span>
             </div>
             <p className="mt-1 text-xs font-bold text-muted-foreground tabular-nums">
               {t('zone.from', { h: z.fromHours })}
@@ -534,7 +544,7 @@ function NextMilestone({
   const firstReached = elapsed >= Math.min(MILESTONE_HOURS[0], targetHours) * 3_600_000
   const at = new Date(new Date(startedAt).getTime() + h * 3_600_000)
   return (
-    <span className="text-sm font-semibold text-muted-foreground tabular-nums">
+    <span className={BOWL_NOTE}>
       {firstReached
         ? t('home.hourAt', {
             h,
@@ -542,48 +552,5 @@ function NextMilestone({
           })
         : t('home.untilHour', { h, t: formatDuration(h * 3_600_000 - elapsed) })}
     </span>
-  )
-}
-
-function ProgressRing({
-  progress,
-  color,
-  syncing = false,
-  children,
-}: {
-  progress: number
-  color?: string
-  /** Not yet saved on the server: pulse the track as a quiet hint. */
-  syncing?: boolean
-  children: React.ReactNode
-}) {
-  const r = 120
-  const c = 2 * Math.PI * r
-  return (
-    <div className="relative mx-auto grid size-72 place-items-center sm:size-80 lg:size-[26rem]">
-      <svg viewBox="0 0 280 280" className="absolute inset-0 -rotate-90" aria-hidden="true">
-        <circle
-          cx="140"
-          cy="140"
-          r={r}
-          fill="none"
-          strokeWidth="18"
-          className={cn('stroke-foreground/10', syncing && 'animate-pulse')}
-        />
-        <circle
-          cx="140"
-          cy="140"
-          r={r}
-          fill="none"
-          strokeWidth="18"
-          strokeLinecap="round"
-          strokeDasharray={c}
-          strokeDashoffset={c * (1 - progress)}
-          style={{ stroke: color ?? 'var(--lagoon)' }}
-          className="transition-[stroke-dashoffset,stroke] duration-1000"
-        />
-      </svg>
-      <div className="relative flex flex-col items-center gap-1 text-center">{children}</div>
-    </div>
   )
 }

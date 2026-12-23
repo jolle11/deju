@@ -1,5 +1,5 @@
 import { createFileRoute, redirect, useNavigate } from '@tanstack/react-router'
-import { Contrast, Monitor, Moon, Sun } from 'lucide-react'
+import { Monitor, Moon, Sun } from 'lucide-react'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { AppShell } from '#/components/app-shell'
 import { DataSection } from '#/components/data-section'
@@ -25,7 +25,7 @@ const WINDOW_OPTIONS = [0, 1, 2, 4, 6, 8, 10, 12]
 
 /** Swatch shown in the picker; matches the light-theme accent in styles.css. */
 const ACCENT_SWATCH: Record<Accent, string> = {
-  default: '#737373',
+  default: '',
   lagoon: '#4fb8b2',
   sunset: '#e0662f',
   violet: '#7c5cff',
@@ -97,7 +97,7 @@ function Settings() {
         </p>
       )}
 
-      <div className="grid gap-4 lg:grid-cols-2 lg:items-start lg:gap-6">
+      <div className="grid gap-4 md:grid-cols-2 md:items-start lg:gap-6">
         <div className="flex min-w-0 flex-col gap-4 lg:gap-6">
           <Card title={t('plans.title')} description={t('plans.desc')}>
             <PlanPicker
@@ -165,10 +165,8 @@ function Settings() {
                       role="radio"
                       aria-checked={selected}
                       onClick={() => save({ theme: value })}
-                      className={`flex flex-col items-center gap-1.5 rounded-xl border py-3 text-sm font-bold ${
-                        selected
-                          ? 'border-[var(--lagoon)] bg-[var(--lagoon)]/10'
-                          : 'border-input text-muted-foreground'
+                      className={`flex flex-col items-center gap-1.5 rounded-2xl py-3 text-sm font-bold ${
+                        selected ? 'on-bowl' : 'bg-muted'
                       }`}
                     >
                       <Icon className="size-5" aria-hidden="true" />
@@ -218,7 +216,7 @@ function Settings() {
             <button
               type="button"
               onClick={signOut}
-              className="self-start glass rounded-full px-5 py-2.5 font-bold text-red-500 dark:text-red-400"
+              className="self-start btn-soft rounded-full px-5 py-3 font-bold !text-destructive"
             >
               {t('settings.logout')}
             </button>
@@ -239,10 +237,10 @@ function Card({
   children: ReactNode
 }) {
   return (
-    <section className="flex flex-col gap-4 glass-card rounded-3xl p-4 lg:p-6">
+    <section className="flex flex-col gap-4 surface p-5 lg:p-6">
       {title && (
         <div>
-          <h2 className="font-display text-lg font-extrabold">{title}</h2>
+          <h2 className="font-display text-xl font-extrabold">{title}</h2>
           {description && <p className="text-sm text-muted-foreground">{description}</p>}
         </div>
       )}
@@ -274,7 +272,7 @@ function CustomColorPicker({
   }
 
   return (
-    <label className="flex items-center gap-3 rounded-xl border border-input px-3 py-2 text-sm font-semibold">
+    <label className="flex items-center gap-3 rounded-2xl bg-muted px-4 py-3 text-sm font-semibold">
       <input
         type="color"
         value={draft}
@@ -289,7 +287,7 @@ function CustomColorPicker({
 
 function AccentSwatch({ accent, customColor }: { accent: Accent; customColor: string }) {
   return accent === 'default' ? (
-    <Contrast className="size-6 text-muted-foreground" aria-hidden="true" />
+    <img src="/icon.svg" alt="" className="size-6 rounded-full" />
   ) : (
     <span
       className="size-6 rounded-full"
