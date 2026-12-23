@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound, Outlet, useLocation } from '@tanstack/react-router'
 import { Languages } from 'lucide-react'
 import { useEffect, useRef } from 'react'
+import { Logo } from '#/components/logo'
 import { usePublicLang } from '#/components/public-cta'
 import { LOCALE_NAMES } from '#/lib/messages'
 import { PUBLIC_LOCALES, type PublicLocale } from '#/lib/public-pages'
@@ -39,7 +40,7 @@ function PublicLayout() {
           activeOptions={{ exact: true }}
           className="font-display text-3xl font-extrabold tracking-tight text-foreground no-underline"
         >
-          Deju
+          <Logo />
         </Link>
         <nav className="flex items-center gap-3 text-sm font-bold">
           {/* Plain links (no JS needed) so crawlers see every translation. */}
@@ -106,7 +107,9 @@ function PublicLayout() {
           </Link>
         </nav>
         <p className="text-xs">{copy.disclaimer}</p>
-        <span className="font-display font-bold">Deju</span>
+        <span className="font-display font-bold">
+          <Logo />
+        </span>
       </footer>
     </div>
   )

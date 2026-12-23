@@ -1,6 +1,7 @@
 import { Link, useLocation, useNavigate } from '@tanstack/react-router'
 import { History, LogOut, PanelLeftClose, PanelLeftOpen, Settings, Timer } from 'lucide-react'
 import { type ReactNode, useEffect, useState } from 'react'
+import { Logo } from '#/components/logo'
 import { logout } from '#/lib/auth'
 import type { MessageKey } from '#/lib/messages'
 import { useI18n } from '#/lib/preferences'
@@ -25,7 +26,6 @@ let sidebarCollapsed = false
  * regular sidebar layout on desktop (lg+).
  */
 export function AppShell({ title, children }: { title?: string; children: ReactNode }) {
-  const { t } = useI18n()
   const swipe = useTabSwipe()
   const enter = useTabEnterAnimation()
   return (
@@ -42,7 +42,7 @@ export function AppShell({ title, children }: { title?: string; children: ReactN
           ) : (
             // Pages without a title show the brand on mobile; desktop has it in the sidebar.
             <span className="font-display text-3xl font-extrabold tracking-tight lg:hidden">
-              {t('app.name')}
+              <Logo />
             </span>
           )}
           <QuickPrefs className="ml-auto lg:hidden" />
@@ -170,7 +170,7 @@ function SideNav() {
         >
           {!collapsed && (
             <span className="font-display text-3xl font-extrabold tracking-tight">
-              {t('app.name')}
+              <Logo />
             </span>
           )}
           <button

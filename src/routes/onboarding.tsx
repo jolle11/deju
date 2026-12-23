@@ -1,6 +1,7 @@
 import { createFileRoute, redirect, useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'
 import { GoalPicker } from '#/components/goal-picker'
+import { Logo } from '#/components/logo'
 import { PlanPicker } from '#/components/plan-picker'
 import { currentUser, isLoggedIn } from '#/lib/pb'
 import { DEFAULT_TARGET_HOURS, type Prefs, updatePrefs, useI18n } from '#/lib/preferences'
@@ -44,7 +45,9 @@ function Onboarding() {
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-sm flex-col gap-8 px-6 pt-[calc(1.5rem+env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-      <span className="font-display text-3xl font-extrabold tracking-tight">{t('app.name')}</span>
+      <span className="font-display text-3xl font-extrabold tracking-tight">
+        <Logo />
+      </span>
       <div className="flex flex-1 flex-col justify-center gap-6">
         <div className="flex flex-col gap-2">
           <h1 className="font-display text-4xl font-extrabold tracking-tight">

@@ -1,5 +1,6 @@
 import { createFileRoute, Link, redirect, useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'
+import { Logo } from '#/components/logo'
 import { QuickPrefs } from '#/components/quick-prefs'
 import { isLoggedIn, pb } from '#/lib/pb'
 import { useI18n } from '#/lib/preferences'
@@ -45,7 +46,9 @@ function Login() {
       <QuickPrefs className="absolute top-[calc(1rem+env(safe-area-inset-top))] right-4" />
       <div>
         <Link to="/welcome" className="no-underline !text-foreground">
-          <h1 className="font-display text-4xl font-extrabold tracking-tight">{t('app.name')}</h1>
+          <h1 className="font-display text-4xl font-extrabold tracking-tight">
+            <Logo />
+          </h1>
         </Link>
         <p className="mt-1 text-muted-foreground">{t('login.tagline')}</p>
       </div>
