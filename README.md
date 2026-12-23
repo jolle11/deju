@@ -33,7 +33,8 @@ src/
                 y públicas ($lang.*), robots.txt y sitemap.xml
   components/   Componentes de UI
   lib/          Lógica de dominio (planes, zonas, estadísticas, CSV, push, SEO…) y sus tests
-public/         manifest.webmanifest y service worker (sw.js)
+public/         manifest.webmanifest, service worker (sw.js), iconos e imágenes Open Graph
+scripts/        brand.mjs: genera los iconos y las imágenes Open Graph de public/
 pocketbase/     Dockerfile, migraciones y hooks de PocketBase
 worker/         Worker de notificaciones push
 .railway/       Configuración de Railway (IaC)
