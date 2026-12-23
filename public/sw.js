@@ -1,4 +1,6 @@
-const CACHE = 'deju-shell-v3'
+const CACHE = 'deju-shell-v4'
+// Same languages as PUBLIC_LOCALES in src/lib/public-pages.ts (checked by its test).
+const PUBLIC_PATH = /^\/(es|ca|en|fr|de|pt|nl|it|gl|eu)(\/|$)/
 // The Vite dev server serves unhashed modules that must never come from cache.
 const DEV = ['localhost', '127.0.0.1'].includes(self.location.hostname)
 
@@ -25,8 +27,7 @@ self.addEventListener('fetch', (event) => {
   if (DEV || request.method !== 'GET' || url.origin !== self.location.origin) return
   // Prerendered public pages and crawler files are real documents, not the app
   // shell: let the network handle them so they never overwrite the cached shell.
-  if (/^\/(es|ca|en)(\/|$)/.test(url.pathname) || /^\/(robots\.txt|sitemap\.xml)$/.test(url.pathname))
-    return
+  if (PUBLIC_PATH.test(url.pathname) || /^\/(robots\.txt|sitemap\.xml)$/.test(url.pathname)) return
 
   // Every route is served the same SPA shell, so they share one cache entry.
   const key = request.mode === 'navigate' ? '/' : request
@@ -57,7 +58,7 @@ self.addEventListener('push', (event) => {
       body: data.body,
       tag: data.tag,
       icon: '/icon-192.png',
-      badge: '/icon-192.png',
+      badge: '/badge-96.png',
       data: { url: data.url ?? '/' },
     }),
   )

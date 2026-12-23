@@ -6,6 +6,7 @@ import { useEffect } from 'react'
 import { refreshSession } from '#/lib/auth'
 import { ACCENTS, STORAGE_KEY } from '#/lib/preferences'
 import { asLocale } from '#/lib/public-lang'
+import { PUBLIC_LOCALES } from '#/lib/public-pages'
 import { syncPushSubscription } from '#/lib/push'
 import appCss from '../styles.css?url'
 
@@ -64,7 +65,7 @@ export const Route = createRootRoute({
 })
 
 /** Applies the cached theme before first paint so there is no light/dark flash. */
-const THEME_BOOT_SCRIPT = `try{var p=JSON.parse(localStorage.getItem(${JSON.stringify(STORAGE_KEY)})||'{}');var t=p.theme||'system';var d=t==='dark'||t==='light'?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.classList.toggle('dark',d);var a=p.theme===''?'default':${JSON.stringify(ACCENTS)}.includes(p.accent)?p.accent:'default';r.dataset.theme=a;r.dataset.accent=a;if(a==='custom'&&/^#[0-9a-f]{6}$/i.test(p.customColor))r.style.setProperty('--custom-accent',p.customColor);if(p.language&&!/^\\/(es|ca|en)(\\/|$)/.test(location.pathname))r.lang=p.language}catch(e){}`
+const THEME_BOOT_SCRIPT = `try{var p=JSON.parse(localStorage.getItem(${JSON.stringify(STORAGE_KEY)})||'{}');var t=p.theme||'system';var d=t==='dark'||t==='light'?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.classList.toggle('dark',d);var a=p.theme===''?'default':${JSON.stringify(ACCENTS)}.includes(p.accent)?p.accent:'default';r.dataset.theme=a;r.dataset.accent=a;if(a==='custom'&&/^#[0-9a-f]{6}$/i.test(p.customColor))r.style.setProperty('--custom-accent',p.customColor);if(p.language&&!/^\\/(${PUBLIC_LOCALES.join('|')})(\\/|$)/.test(location.pathname))r.lang=p.language}catch(e){}`
 
 /**
  * iOS standalone PWAs launch with a viewport that stops short of the screen
